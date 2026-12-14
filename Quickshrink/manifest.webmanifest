@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "QuickShrink Media Tools",
+  "short_name": "QuickShrink",
+  "description": "Private video, audio and image tools that run in your browser.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f8fc",
+  "theme_color": "#f7f8fc",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

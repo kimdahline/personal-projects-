@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compress videos and extract audio privately in your browser. No uploads, no account needed.">
+  <meta name="theme-color" content="#f7f8fc">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>QuickShrink — Private video tools</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="large.css?v=1">
+  <link rel="stylesheet" href="small.css?v=2">
+  <script src="ffmpeg.min.js" defer></script>
+  <script src="app.js?v=3" defer></script>
+  <script src="pwa.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="QuickShrink home"><span class="brand-mark">Q</span><span>QuickShrink</span></a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="nav-link active" href="index.html" aria-current="page">Video</a>
+      <a class="nav-link" href="images.html">Images</a>
+      <a class="nav-link" href="about.html">About</a>
+    </nav>
+    <div class="header-actions">
+      <button id="install-app" class="install-button hidden" type="button">Install app</button>
+      <span class="privacy-pill"><span class="privacy-dot"></span>Files stay on your device</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">PRIVATE MEDIA TOOLS</p>
+      <h1>Make your media<br><span>lighter and easier to share.</span></h1>
+      <p class="hero-copy">Compress a video or extract its audio right in your browser. Your files are never uploaded.</p>
+    </section>
+
+    <section class="tool-card video-card" aria-labelledby="video-tool-title">
+      <div class="card-heading">
+        <div><span class="step-label">VIDEO TOOL</span><h2 id="video-tool-title">Compress video or extract audio</h2></div>
+        <div id="engine-status" class="status-badge" role="status" aria-live="polite">Engine loads when you choose a file</div>
+      </div>
+
+      <div class="upload-area" id="drop-zone">
+        <input type="file" id="file-input" accept="video/*,audio/*" hidden>
+        <div class="upload-icon" aria-hidden="true">↑</div>
+        <p class="upload-title" id="file-label">Drop a video or audio file here</p>
+        <p class="upload-subtitle">or <button type="button" class="text-button" id="browse-btn">browse your device</button></p>
+        <p class="file-hint">MP4, MOV, WebM, MP3 and more · Shorter clips process faster</p>
+      </div>
+
+      <div class="form-grid">
+        <div class="field-group">
+          <label for="mode-select">What do you want to do?</label>
+          <select id="mode-select">
+            <option value="whatsapp">Fast compression · up to 720p</option>
+            <option value="heavy">Smaller file · up to 480p</option>
+            <option value="mp3">Extract audio · MP3</option>
+          </select>
+        </div>
+        <button type="button" id="convert-btn" class="button button-primary" disabled>Choose a file to start</button>
+      </div>
+
+      <div class="trim-grid">
+        <div class="field-group">
+          <label for="trim-start">Start time <span class="optional-label">optional</span></label>
+          <input id="trim-start" type="text" inputmode="numeric" placeholder="00:00:00" autocomplete="off">
+        </div>
+        <div class="field-group">
+          <label for="trim-end">End time <span class="optional-label">optional</span></label>
+          <input id="trim-end" type="text" inputmode="numeric" placeholder="End of file" autocomplete="off">
+        </div>
+        <p class="trim-help">Enter HH:MM:SS, MM:SS, or seconds. Leave both blank to process the whole file. Trimming a long video first can save time.</p>
+      </div>
+
+      <p class="speed-note"><strong>Speed tip:</strong> Trim long videos first or choose “Smaller file” for lower resolution. The video engine loads only after you choose a file; encoding speed still depends on your device.</p>
+
+      <div id="progress-container" class="progress-wrap hidden" aria-live="polite">
+        <div class="progress-label"><span id="progress-text">Preparing…</span><span id="progress-percent">0%</span></div>
+        <div class="progress-bar"><div id="progress-fill"></div></div>
+      </div>
+
+      <div id="result-box" class="result-box hidden" aria-live="polite">
+        <div><span class="result-kicker">YOUR FILE IS READY</span><p id="result-stats"></p></div>
+        <a id="download-link" class="button button-success" download>Download file</a>
+      </div>
+      <p id="error-message" class="error-message hidden" role="alert"></p>
+    </section>
+
+    <section class="info-grid" aria-label="About the video tool">
+      <article class="info-card"><span class="info-number">01</span><h3>Pick your file</h3><p>Select a local video or audio file. Nothing is sent to a server.</p></article>
+      <article class="info-card"><span class="info-number">02</span><h3>Choose a result</h3><p>Use fast 720p compression, smaller 480p output, or MP3 audio.</p></article>
+      <article class="info-card"><span class="info-number">03</span><h3>Save it back</h3><p>Download the finished file when processing is complete.</p></article>
+    </section>
+
+    <section class="faq-section">
+      <p class="eyebrow">GOOD TO KNOW</p>
+      <h2>About video compression</h2>
+      <div class="faq-list">
+        <details><summary>Why can video compression take a while?</summary><p>Your browser encodes the video using your device’s processor. Long videos and older phones or laptops take longer. Try a shorter clip or the 480p option.</p></details>
+        <details><summary>Does compression always make a file smaller?</summary><p>Not always. Results depend on the original file and selected settings. The fast preset prioritizes processing time, so some outputs may be larger.</p></details>
+        <details><summary>Are my files uploaded?</summary><p>No. The tool processes files locally in your browser. Avoid closing the page while a video is processing.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="index.html"><span class="brand-mark">Q</span><span>QuickShrink</span></a>
+    <p>Simple media tools, processed on your device.</p>
+    <nav class="footer-links" aria-label="Footer navigation"><a href="index.html">Video</a><a href="images.html">Images</a><a href="guides.html">Guides</a><a href="about.html">About</a><a href="terms.html">Terms &amp; rights</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav>
+  </footer>
+</body>
+</html>
+

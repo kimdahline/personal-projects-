@@ -1,0 +1,53 @@
+@media (max-width: 700px) {
+  .site-header { min-height: 76px; gap: 10px; flex-wrap: wrap; padding: 12px 0; }
+  .header-actions { margin-left: auto; justify-content: flex-end; gap: 7px; flex-wrap: wrap; }
+  .install-button { min-height: 40px; padding: 0 10px; font-size: 13px; }
+  .site-header { width: min(560px, calc(100% - 32px)); min-height: 72px; gap: 10px; flex-wrap: wrap; padding: 13px 0; }
+  .brand { font-size: 17px; }
+  .brand-mark { width: 31px; height: 31px; }
+  .site-nav { order: 3; width: 100%; justify-content: center; gap: 3px; }
+  .nav-link { flex: 1; padding: 10px 6px; text-align: center; font-size: 14px; }
+  .privacy-pill { font-size: 12px; padding: 7px 9px; }
+  main { width: min(560px, calc(100% - 32px)); }
+  .hero { padding: 48px 0 27px; }
+  .hero h1 { letter-spacing: -1.8px; }
+  .hero-copy { margin-top: 13px; font-size: 16px; }
+  .tool-card { padding: 20px; border-radius: 17px; }
+  .card-heading { display: block; margin-bottom: 18px; }
+  .card-heading h2 { font-size: 21px; }
+  .status-badge { display: inline-block; margin-top: 11px; }
+  .upload-area { min-height: 190px; padding: 19px 13px; }
+  .form-grid, .trim-grid { grid-template-columns: 1fr; }
+  .trim-help { grid-column: auto; }
+  .button-primary { width: 100%; }
+  .info-grid { grid-template-columns: 1fr; gap: 9px; margin-bottom: 52px; }
+  .info-card { min-height: auto; padding: 15px; }
+  .info-card h3 { margin-top: 8px; }
+  .faq-section { margin-bottom: 54px; }
+  .faq-section h2 { font-size: 21px; }
+  .site-footer { width: min(560px, calc(100% - 32px)); flex-wrap: wrap; justify-content: center; text-align: center; padding: 20px 0 28px; }
+  .site-footer p { width: 100%; order: 3; }
+  .image-controls { grid-template-columns: 1fr; gap: 15px; }
+  .image-action-row { align-items: stretch; flex-direction: column; }
+  .image-action-row .button { width: 100%; }
+  .preview-grid { grid-template-columns: 1fr; }
+  .preview-stage { min-height: 175px; }
+  .use-case-grid, .resource-list { grid-template-columns: 1fr; }
+  .demo-stage { grid-template-columns: 1fr; gap: 18px; padding: 18px; }
+  .demo-visual { min-height: 160px; }
+  .demo-content h3 { font-size: 21px; }
+  .demo-content p { font-size: 15px; }
+  .demo-controls { padding: 13px; }
+  .demo-controls .button { min-width: 0; padding: 0 14px; }
+  .about-section h2 { font-size: 24px; }
+}
+
+@media (max-width: 380px) {
+  .header-actions { width: 100%; justify-content: center; }
+  .privacy-pill { padding: 6px 7px; font-size: 11px; }
+  .tool-card { padding: 16px; }
+  .hero h1 { font-size: 33px; }
+  .result-box { align-items: stretch; flex-direction: column; }
+  .nav-link { padding-inline: 4px; font-size: 13px; }
+}
+

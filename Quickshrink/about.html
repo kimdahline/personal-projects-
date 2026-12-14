@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Learn how to use QuickShrink's private video and image tools, and how to work with media you have permission to use.">
+  <meta name="theme-color" content="#f7f8fc">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>About &amp; Help — QuickShrink</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="large.css?v=1">
+  <link rel="stylesheet" href="small.css?v=2">
+  <script src="about.js" defer></script>
+  <script src="pwa.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="QuickShrink home"><span class="brand-mark">Q</span><span>QuickShrink</span></a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="nav-link" href="index.html">Video</a>
+      <a class="nav-link" href="images.html">Images</a>
+      <a class="nav-link active" href="about.html" aria-current="page">About</a>
+    </nav>
+    <div class="header-actions">
+      <button id="install-app" class="install-button hidden" type="button">Install app</button>
+      <span class="privacy-pill"><span class="privacy-dot"></span>Files stay on your device</span>
+    </div>
+  </header>
+
+  <main class="about-wide">
+    <section class="hero about-hero">
+      <p class="eyebrow">ABOUT QUICKSHRINK</p>
+      <h1>Useful media tools,<br><span>with your privacy in mind.</span></h1>
+      <p class="about-lead">QuickShrink helps you resize and prepare your own photos, videos and audio for sharing, school, work and creative projects. Processing happens in your browser, so your media is not uploaded to a QuickShrink server.</p>
+    </section>
+
+    <section class="about-section">
+      <p class="eyebrow">HOW TO USE IT</p>
+      <h2>Choose a tool and follow a few steps</h2>
+      <div class="use-case-grid">
+        <article class="use-case-card">
+          <h3>Video and audio</h3>
+          <p>Choose a video or audio file from your device. Trim it by entering a start and end time, then compress the clip or extract an MP3. Download the result when it is ready. Shorter clips generally finish sooner.</p>
+        </article>
+        <article class="use-case-card">
+          <h3>Images</h3>
+          <p>Choose a JPG, PNG or WebP image. Adjust quality, set a maximum width, compare the preview, then download. Select several pictures to apply the same settings and save them together in a ZIP.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="about-section">
+      <p class="eyebrow">INTERACTIVE WALKTHROUGH</p>
+      <h2>Extract audio from a video you can use</h2>
+      <div class="demo-card" aria-label="Audio extraction walkthrough">
+        <div class="demo-stage">
+          <div class="demo-visual" aria-hidden="true">
+            <div class="demo-file">
+              <div class="demo-file-icon" id="demo-icon">▶</div>
+              <strong id="demo-file-title">your-video.mp4</strong>
+              <small id="demo-file-detail">A video saved on your device</small>
+              <div class="demo-progress"><span id="demo-progress-fill"></span></div>
+            </div>
+          </div>
+          <div class="demo-content" aria-live="polite">
+            <span class="demo-count" id="demo-count">STEP 1 OF 3</span>
+            <h3 id="demo-title">Choose a video you have permission to use</h3>
+            <p id="demo-description">Select your own recording or a file you are authorized to edit. QuickShrink works with the file on your device.</p>
+          </div>
+        </div>
+        <div class="demo-controls">
+          <button class="button button-outline" id="demo-previous" type="button" disabled>Previous</button>
+          <button class="button button-primary" id="demo-next" type="button">Next step</button>
+        </div>
+      </div>
+      <p class="demo-note">This walkthrough illustrates the local-file workflow; it does not fetch a video from TikTok or another streaming service.</p>
+    </section>
+
+    <section class="about-section">
+      <p class="eyebrow">WAYS IT CAN HELP</p>
+      <h2>Small tasks for everyday projects</h2>
+      <div class="use-case-grid">
+        <article class="use-case-card"><h3>For students</h3><p>Resize photos for slides, reduce the size of your own project clips, or prepare images for an assignment portal.</p></article>
+        <article class="use-case-card"><h3>For small businesses</h3><p>Resize product photos for a catalogue or website. Keep the original and check the preview before using the edited copy.</p></article>
+        <article class="use-case-card"><h3>For creators</h3><p>Prepare your own footage for sharing, trim a short segment, or convert a permitted image to WebP or JPEG.</p></article>
+        <article class="use-case-card"><h3>For family and friends</h3><p>Make personal photos easier to send, or compress a short recording before sharing it with people you know.</p></article>
+      </div>
+    </section>
+
+    <section class="about-section">
+      <p class="eyebrow">FINDING PICTURES</p>
+      <h2>Start with a source that grants a usable license</h2>
+      <div class="resource-list">
+        <article class="resource-card">
+          <h3>Pexels</h3>
+          <p>Pexels provides photos and videos under its own license. Read the license and any restrictions for the image you choose.</p>
+          <a href="https://www.pexels.com/" target="_blank" rel="noopener noreferrer">Browse Pexels</a> · <a href="https://www.pexels.com/license/" target="_blank" rel="noopener noreferrer">Pexels license</a>
+        </article>
+        <article class="resource-card">
+          <h3>Unsplash</h3>
+          <p>Unsplash allows many personal and commercial uses under its license, with some limits. Check the terms for your intended use.</p>
+          <a href="https://unsplash.com/" target="_blank" rel="noopener noreferrer">Browse Unsplash</a> · <a href="https://unsplash.com/terms" target="_blank" rel="noopener noreferrer">Unsplash terms</a>
+        </article>
+      </div>
+      <p class="policy-note resource-note">Pinterest can help you discover ideas, but a Pin does not automatically give you permission to reuse its image. Follow the Pin to the original creator or source, check the license, and use the source's permitted download option. QuickShrink does not scrape or download from Pinterest.</p>
+    </section>
+
+    <section class="about-section">
+      <p class="eyebrow">USE MEDIA WITH PERMISSION</p>
+      <h2>Audio extraction does not grant music rights</h2>
+      <p class="about-copy">Use the audio tool with your own recordings or media you have permission to edit. TikTok's in-app Save option is available only when a creator allows downloads. Music used in a TikTok may have permission limited to use inside TikTok; extracting it does not grant a license to repost or use it elsewhere. For a business or promotional post, check TikTok's Commercial Music Library and the track's terms.</p>
+      <p class="policy-note">QuickShrink is not a TikTok downloader. We don't recommend bypassing creator download settings or copying trending songs from other people's posts. Check the rights and platform rules that apply to your specific file and use.</p>
+      <p class="about-copy"><a href="https://support.tiktok.com/en/using-tiktok/exploring-videos/video-downloads" target="_blank" rel="noopener noreferrer">TikTok: how post downloads work</a> · <a href="https://support.tiktok.com/en/business-and-creator/creator-and-business-accounts/commercial-use-of-music-on-tiktok" target="_blank" rel="noopener noreferrer">TikTok: commercial use of music</a></p>
+    </section>
+
+    <section class="about-section">
+      <p class="eyebrow">INSTALL QUICKSHRINK</p>
+      <h2>Keep it handy on your device</h2>
+      <p class="about-copy">On Chrome or Edge for desktop, use the browser's Install button when it appears, then confirm the browser prompt. On iPhone or iPad, open the Share menu in Safari and choose Add to Home Screen. Installation availability depends on the browser and the live site must use HTTPS; GitHub Pages provides an HTTPS site URL.</p>
+      <p class="about-copy">After installation, the pages can open from an app icon. The video engine is large and is downloaded only when you first choose a media file; it may need to be loaded once before video processing works offline.</p>
+    </section>
+    <section class="about-section">
+      <p class="eyebrow">KEEP LEARNING</p>
+      <h2>Step-by-step guides and site policies</h2>
+      <p class="about-copy"><a href="guides.html">Read the QuickShrink guides</a> for image compression, video compression, and audio extraction. Review our <a href="terms.html">Terms &amp; Media Rights</a>, <a href="privacy.html">Privacy</a>, or <a href="contact.html">Contact</a> page.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="index.html"><span class="brand-mark">Q</span><span>QuickShrink</span></a>
+    <p>Simple media tools, processed on your device.</p>
+    <nav class="footer-links" aria-label="Footer navigation"><a href="index.html">Video</a><a href="images.html">Images</a><a href="guides.html">Guides</a><a href="about.html">About</a><a href="terms.html">Terms &amp; rights</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav>
+  </footer>
+</body>
+</html>
+
