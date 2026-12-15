@@ -7,6 +7,7 @@
   .brand-mark { width: 31px; height: 31px; }
   .site-nav { order: 3; width: 100%; justify-content: center; gap: 3px; }
   .nav-link { flex: 1; padding: 10px 6px; text-align: center; font-size: 14px; }
+  .theme-toggle { flex: 0 0 auto; min-height: 38px; padding: 4px 7px; font-size: 12px; }
   .privacy-pill { font-size: 12px; padding: 7px 9px; }
   main { width: min(560px, calc(100% - 32px)); }
   .hero { padding: 48px 0 27px; }

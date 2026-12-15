@@ -1,4 +1,4 @@
-const CACHE_NAME = 'quickshrink-shell-v2';
+const CACHE_NAME = 'quickshrink-shell-v3';
 const APP_FILES = [
   './',
   './index.html',
@@ -15,6 +15,7 @@ const APP_FILES = [
   './image.js',
   './about.js',
   './pwa.js',
+  './theme.js',
   './manifest.webmanifest',
   './icon.svg',
   './ffmpeg.min.js',
@@ -82,4 +83,5 @@ async function networkFirst(request) {
       || Response.error();
   }
 }
+
 

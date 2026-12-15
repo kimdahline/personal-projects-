@@ -9,11 +9,13 @@
   <title>About &amp; Help — QuickShrink</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=4">
+  <script>try{if(localStorage.getItem("quickshrink-theme")==="dark")document.documentElement.dataset.theme="dark"}catch{}</script>
+  <link rel="stylesheet" href="style.css?v=5">
   <link rel="stylesheet" href="large.css?v=1">
   <link rel="stylesheet" href="small.css?v=2">
   <script src="about.js" defer></script>
   <script src="pwa.js" defer></script>
+  <script src="theme.js?v=1" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -22,7 +24,7 @@
       <a class="nav-link" href="index.html">Video</a>
       <a class="nav-link" href="images.html">Images</a>
       <a class="nav-link active" href="about.html" aria-current="page">About</a>
-    </nav>
+    <button class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Dark mode" title="Toggle dark mode"><span class="theme-switch-track" aria-hidden="true"><span class="theme-switch-thumb"></span></span><span>Dark</span></button></nav>
     <div class="header-actions">
       <button id="install-app" class="install-button hidden" type="button">Install app</button>
       <span class="privacy-pill"><span class="privacy-dot"></span>Files stay on your device</span>
@@ -135,4 +137,5 @@
   </footer>
 </body>
 </html>
+
 
