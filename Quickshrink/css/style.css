@@ -271,3 +271,20 @@ input[type="range"] { width: 100%; accent-color: var(--green); cursor: pointer; 
 :root[data-theme="dark"] .footer-links a,
 :root[data-theme="dark"] .resource-card a,
 :root[data-theme="dark"] .contact-email { color: #a8edce; }
+
+/* Real screenshots in the About walkthrough */
+.demo-visual {
+  display: block;
+  overflow: hidden;
+  min-height: 0;
+  text-decoration: none;
+}
+.demo-visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.demo-visual:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+@media (min-width: 701px) {
+  .demo-stage { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+}

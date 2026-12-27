@@ -10,7 +10,7 @@
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="icon" href="../icon.svg" type="image/svg+xml">
   <script>try{if(localStorage.getItem("quickshrink-theme")==="dark")document.documentElement.dataset.theme="dark"}catch{}</script>
-  <link rel="stylesheet" href="../css/style.css?v=5">
+  <link rel="stylesheet" href="../css/style.css?v=6">
   <link rel="stylesheet" href="../css/large.css?v=1">
   <link rel="stylesheet" href="../css/small.css?v=2">
   <script src="../js/about.js" defer></script>
@@ -58,14 +58,9 @@
       <h2>Extract audio from a video you can use</h2>
       <div class="demo-card" aria-label="Audio extraction walkthrough">
         <div class="demo-stage">
-          <div class="demo-visual" aria-hidden="true">
-            <div class="demo-file">
-              <div class="demo-file-icon" id="demo-icon">▶</div>
-              <strong id="demo-file-title">your-video.mp4</strong>
-              <small id="demo-file-detail">A video saved on your device</small>
-              <div class="demo-progress"><span id="demo-progress-fill"></span></div>
-            </div>
-          </div>
+          <a class="demo-visual" id="demo-image-link" href="../images/Choose%20a%20video%20you%20have%20permission%20to%20use.png" target="_blank" rel="noopener noreferrer" aria-label="View the first guide image at full size">
+            <img id="demo-image" src="../images/Choose%20a%20video%20you%20have%20permission%20to%20use.png" alt="File picker showing a video selected from Downloads">
+          </a>
           <div class="demo-content" aria-live="polite">
             <span class="demo-count" id="demo-count">STEP 1 OF 3</span>
             <h3 id="demo-title">Choose a video you have permission to use</h3>

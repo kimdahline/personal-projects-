@@ -1,4 +1,4 @@
-const CACHE_NAME = 'quickshrink-shell-v5';
+const CACHE_NAME = 'quickshrink-shell-v6';
 const APP_FILES = [
   "./",
   "./index.html",
@@ -26,6 +26,10 @@ const APP_FILES = [
   "./service-worker.js",
   "./manifest.webmanifest",
   "./icon.svg",
+  "./images/Choose%20a%20video%20you%20have%20permission%20to%20use.png",
+  "./images/Trim%20the%20clip%20or%20choose%20Extract%20audio.png",
+  "./images/Download%20your%20result.png",
+  "./css/style.css?v=6",
   "./css/style.css?v=5",
   "./css/large.css?v=1",
   "./css/small.css?v=2",
