@@ -28,7 +28,7 @@ function loadFFmpeg() {
   if (enginePromise) return enginePromise;
 
   if (!window.FFmpegWASM?.FFmpeg) {
-    const error = new Error('The FFmpeg library is missing. Check that ffmpeg.min.js is beside index.html.');
+    const error = new Error('The FFmpeg library is missing. Check that ffmpeg.min.js is in the js folder.');
     setEngineError(error.message);
     return Promise.reject(error);
   }
@@ -45,10 +45,10 @@ function loadFFmpeg() {
       progressPercent.textContent = `${percent}%`;
     });
 
-    const folder = new URL('.', window.location.href);
+    const folder = new URL('../', window.location.href);
     await ffmpeg.load({
-      coreURL: new URL('ffmpeg-core.js', folder).href,
-      wasmURL: new URL('ffmpeg-core.wasm', folder).href,
+      coreURL: new URL('js/ffmpeg-core.js', folder).href,
+      wasmURL: new URL('assets/ffmpeg-core.wasm', folder).href,
     });
     engineReady = true;
     statusBadge.textContent = 'Engine ready · files stay on your device';
