@@ -13,8 +13,10 @@
   <link rel="stylesheet" href="style.css?v=5">
   <link rel="stylesheet" href="large.css?v=1">
   <link rel="stylesheet" href="small.css?v=2">
+  <link rel="stylesheet" href="video-trimmer.css">
   <script src="ffmpeg.min.js" defer></script>
-  <script src="app.js?v=3" defer></script>
+  <script src="video-trimmer.js" defer></script>
+  <script src="app.js?v=4" defer></script>
   <script src="pwa.js" defer></script>
   <script src="theme.js?v=1" defer></script>
 </head>
@@ -52,6 +54,26 @@
         <p class="upload-subtitle">or <button type="button" class="text-button" id="browse-btn">browse your device</button></p>
         <p class="file-hint">MP4, MOV, WebM, MP3 and more · Shorter clips process faster</p>
       </div>
+
+      <section id="video-trimmer" class="video-trimmer hidden" aria-labelledby="trim-title">
+        <div class="trim-heading"><h3 id="trim-title">Video preview &amp; trim</h3><span>Local preview</span></div>
+        <div class="trim-stage"><video id="trim-video" controls playsinline preload="auto" aria-label="Video preview"></video></div>
+        <p id="trim-preview-note" class="trim-preview-note" role="status">Loading video preview…</p>
+        <div id="trim-editor" class="hidden">
+          <div class="trim-toolbar">
+            <button type="button" id="preview-selection" class="trim-preview-button">▶ Preview selection</button>
+            <span id="trim-clock">00:00 / 00:00</span>
+          </div>
+          <div id="trim-timeline" class="trim-timeline" aria-label="Video timeline">
+            <div id="trim-frames" class="trim-frames" aria-hidden="true"></div>
+            <div id="trim-selection" class="trim-selection" aria-hidden="true"></div>
+            <div id="trim-playhead" class="trim-playhead" aria-hidden="true"></div>
+            <button type="button" id="trim-left" class="trim-handle" role="slider" aria-label="Trim start" aria-valuemin="0"></button>
+            <button type="button" id="trim-right" class="trim-handle" role="slider" aria-label="Trim end"></button>
+          </div>
+          <div class="trim-summary"><span>Drag handles to trim · click the timeline to seek</span><span>Selected length <strong id="trim-length">00:00</strong></span></div>
+        </div>
+      </section>
 
       <div class="form-grid">
         <div class="field-group">

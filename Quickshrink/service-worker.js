@@ -1,4 +1,4 @@
-const CACHE_NAME = 'quickshrink-shell-v3';
+const CACHE_NAME = 'quickshrink-shell-v4';
 const APP_FILES = [
   './',
   './index.html',
@@ -12,6 +12,8 @@ const APP_FILES = [
   './large.css',
   './small.css',
   './app.js',
+  './video-trimmer.js',
+  './video-trimmer.css',
   './image.js',
   './about.js',
   './pwa.js',

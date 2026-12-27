@@ -100,6 +100,7 @@ dropZone.addEventListener('drop', (event) => {
 function handleFileSelect(file) {
   if (isProcessing) return;
   selectedFile = file;
+  window.VideoTrimmer.setFile(file);
   const size = formatBytes(file.size);
   fileLabel.textContent = `${file.name} · ${size}`;
   resultBox.classList.add('hidden');
@@ -222,7 +223,7 @@ function parseTime(value, emptyValue) {
   if (/^\d+(?:\.\d+)?$/.test(text)) return Number(text);
 
   const parts = text.split(':');
-  if (parts.length < 2 || parts.length > 3 || parts.some((part) => !/^\d+$/.test(part))) {
+  if (parts.length < 2 || parts.length > 3 || parts.some((part, index) => !(index === parts.length - 1 ? /^\d+(?:\.\d+)?$/ : /^\d+$/).test(part))) {
     throw new Error('Enter time as HH:MM:SS, MM:SS, or a number of seconds.');
   }
   const numbers = parts.map(Number);
