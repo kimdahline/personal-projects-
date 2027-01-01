@@ -1,111 +1,245 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Resize and compress JPG, PNG and WebP images in your browser. Preview the result and download it privately.">
-  <meta name="theme-color" content="#f7f8fc">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <title>QuickShrink — Image compressor</title>
-  <link rel="manifest" href="../manifest.webmanifest">
-  <link rel="icon" href="../icon.svg" type="image/svg+xml">
-  <script>try{if(localStorage.getItem("quickshrink-theme")==="dark")document.documentElement.dataset.theme="dark"}catch{}</script>
-  <link rel="stylesheet" href="../css/style.css?v=5">
-  <link rel="stylesheet" href="../css/large.css?v=1">
-  <link rel="stylesheet" href="../css/small.css?v=2">
-  <script src="../js/image.js?v=2" defer></script>
-  <script src="../js/pwa.js" defer></script>
-  <script src="../js/theme.js?v=1" defer></script>
-</head>
-<body>
-  <header class="site-header">
-    <a class="brand" href="index.html" aria-label="QuickShrink home"><span class="brand-mark">Q</span><span>QuickShrink</span></a>
-    <nav class="site-nav" aria-label="Main navigation">
-      <a class="nav-link" href="index.html">Video</a>
-      <a class="nav-link active" href="images.html" aria-current="page">Images</a>
-      <a class="nav-link" href="about.html">About</a>
-    <button class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Dark mode" title="Toggle dark mode"><span class="theme-switch-track" aria-hidden="true"><span class="theme-switch-thumb"></span></span><span>Dark</span></button></nav>
-    <div class="header-actions">
-      <button id="install-app" class="install-button hidden" type="button">Install app</button>
-      <span class="privacy-pill"><span class="privacy-dot"></span>Files stay on your device</span>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero">
-      <p class="eyebrow">IMAGE TOOL</p>
-      <h1>Smaller images.<br><span>Your quality, your choice.</span></h1>
-      <p class="hero-copy">Adjust image quality, resize to fit, compare the result, and download. Everything happens in your browser.</p>
-    </section>
-
-    <section class="tool-card" aria-labelledby="image-tool-title">
-      <div class="card-heading">
-        <div><span class="step-label">IMAGE COMPRESSOR</span><h2 id="image-tool-title">Choose images to adjust</h2></div>
-        <span class="status-badge ready">Private · no upload</span>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Resize and compress JPG, PNG and WebP images in your browser. Preview the result and download it privately."
+    />
+    <meta name="theme-color" content="#f7f8fc" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>QuickShrink — Image compressor</title>
+    <link rel="manifest" href="../manifest.webmanifest" />
+    <link rel="icon" href="../icon.svg" type="image/svg+xml" />
+    <script>
+      try {
+        if (localStorage.getItem("quickshrink-theme") === "dark")
+          document.documentElement.dataset.theme = "dark";
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="../css/style.css?v=5" />
+    <link rel="stylesheet" href="../css/large.css?v=1" />
+    <link rel="stylesheet" href="../css/small.css?v=2" />
+    <script src="../js/image.js?v=2" defer></script>
+    <script src="../js/pwa.js" defer></script>
+    <script src="../js/theme.js?v=1" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="QuickShrink home"
+        ><span class="brand-mark">Q</span><span>QuickShrink</span></a
+      >
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">Video</a>
+        <a class="nav-link active" href="images.html" aria-current="page"
+          >Images</a
+        >
+        <a class="nav-link" href="about.html">About</a>
+        <button
+          class="theme-toggle"
+          type="button"
+          role="switch"
+          aria-checked="false"
+          aria-label="Dark mode"
+          title="Toggle dark mode"
+        >
+          <span class="theme-switch-track" aria-hidden="true"
+            ><span class="theme-switch-thumb"></span></span
+          ><span>Dark</span>
+        </button>
+      </nav>
+      <div class="header-actions">
+        <button id="install-app" class="install-button hidden" type="button">
+          Install app
+        </button>
+        <span class="privacy-pill"
+          ><span class="privacy-dot"></span>Files stay on your device</span
+        >
       </div>
+    </header>
 
-      <div class="upload-area image-upload" id="image-drop-zone">
-        <input type="file" id="image-file" accept="image/jpeg,image/png,image/webp" multiple hidden>
-        <div class="upload-icon" aria-hidden="true">＋</div>
-        <p class="upload-title" id="image-file-label">Drop one or more JPG, PNG or WebP images here</p>
-        <p class="upload-subtitle">or <button type="button" class="text-button" id="image-browse">browse your device</button></p>
-        <p class="file-hint">Up to 20 images and 150 MB combined · processed locally, never uploaded.</p>
-      </div>
+    <main>
+      <section class="hero">
+        <p class="eyebrow">IMAGE TOOL</p>
+        <h1>Smaller images.<br /><span>Your quality, your choice.</span></h1>
+        <p class="hero-copy">
+          Adjust image quality, resize to fit, compare the result, and download.
+          Everything happens in your browser.
+        </p>
+      </section>
 
-      <div class="image-controls">
-        <div class="field-group">
-          <label class="range-label" for="image-quality"><span>Image quality</span><output id="quality-value" for="image-quality">80%</output></label>
-          <input id="image-quality" type="range" min="10" max="100" step="1" value="80">
-          <p class="range-help" id="quality-help">Higher quality usually means a larger file.</p>
+      <section class="tool-card" aria-labelledby="image-tool-title">
+        <div class="card-heading">
+          <div>
+            <span class="step-label">IMAGE COMPRESSOR</span>
+            <h2 id="image-tool-title">Choose images to adjust</h2>
+          </div>
+          <span class="status-badge ready">Private · no upload</span>
         </div>
-        <div class="field-group">
-          <label for="image-width">Maximum width (pixels)</label>
-          <input id="image-width" type="number" min="0" max="12000" step="100" value="1600" inputmode="numeric">
-          <p class="range-help">Set to 0 to keep the original width. The image will not be enlarged.</p>
-        </div>
-        <div class="field-group">
-          <label for="image-format">Output format</label>
-          <select id="image-format">
-            <option value="image/webp">WebP · smaller for most photos</option>
-            <option value="image/jpeg">JPEG · widely compatible</option>
-            <option value="image/png">PNG · keeps transparency</option>
-          </select>
-        </div>
-      </div>
 
-      <div class="image-action-row">
-        <p id="image-status" class="image-status" role="status" aria-live="polite">Choose an image to see a preview.</p>
-        <button id="image-batch-button" class="button button-primary hidden" type="button" disabled>Compress selected images</button>
-        <a id="image-download" class="button button-success hidden" download>Download image</a>
-      </div>
-      <p id="image-error" class="error-message hidden" role="alert"></p>
+        <div class="upload-area image-upload" id="image-drop-zone">
+          <input
+            type="file"
+            id="image-file"
+            accept="image/jpeg,image/png,image/webp"
+            multiple
+            hidden
+          />
+          <div class="upload-icon" aria-hidden="true">＋</div>
+          <p class="upload-title" id="image-file-label">
+            Drop one or more JPG, PNG or WebP images here
+          </p>
+          <p class="upload-subtitle">
+            or
+            <button type="button" class="text-button" id="image-browse">
+              browse your device
+            </button>
+          </p>
+          <p class="file-hint">
+            Up to 20 images and 150 MB combined · processed locally, never
+            uploaded.
+          </p>
+        </div>
 
-      <div class="preview-grid">
-        <article class="preview-card">
-          <div class="preview-head"><span>ORIGINAL</span><span id="original-info">—</span></div>
-          <div class="preview-stage"><p id="original-placeholder" class="preview-placeholder">Your original preview appears here</p><img id="original-preview" class="hidden" alt="Original image preview"></div>
+        <div class="image-controls">
+          <div class="field-group">
+            <label class="range-label" for="image-quality"
+              ><span>Image quality</span
+              ><output id="quality-value" for="image-quality"
+                >80%</output
+              ></label
+            >
+            <input
+              id="image-quality"
+              type="range"
+              min="10"
+              max="100"
+              step="1"
+              value="80"
+            />
+            <p class="range-help" id="quality-help">
+              Higher quality usually means a larger file.
+            </p>
+          </div>
+          <div class="field-group">
+            <label for="image-width">Maximum width (pixels)</label>
+            <input
+              id="image-width"
+              type="number"
+              min="0"
+              max="12000"
+              step="100"
+              value="1600"
+              inputmode="numeric"
+            />
+            <p class="range-help">
+              Set to 0 to keep the original width. The image will not be
+              enlarged.
+            </p>
+          </div>
+          <div class="field-group">
+            <label for="image-format">Output format</label>
+            <select id="image-format">
+              <option value="image/webp">WebP · smaller for most photos</option>
+              <option value="image/jpeg">JPEG · widely compatible</option>
+              <option value="image/png">PNG · keeps transparency</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="image-action-row">
+          <p
+            id="image-status"
+            class="image-status"
+            role="status"
+            aria-live="polite"
+          >
+            Choose an image to see a preview.
+          </p>
+          <button
+            id="image-batch-button"
+            class="button button-primary hidden"
+            type="button"
+            disabled
+          >
+            Compress selected images
+          </button>
+          <a id="image-download" class="button button-success hidden" download
+            >Download image</a
+          >
+        </div>
+        <p id="image-error" class="error-message hidden" role="alert"></p>
+
+        <div class="preview-grid">
+          <article class="preview-card">
+            <div class="preview-head">
+              <span>ORIGINAL</span><span id="original-info">—</span>
+            </div>
+            <div class="preview-stage">
+              <p id="original-placeholder" class="preview-placeholder">
+                Your original preview appears here
+              </p>
+              <img
+                id="original-preview"
+                class="hidden"
+                alt="Original image preview"
+              />
+            </div>
+          </article>
+          <article class="preview-card">
+            <div class="preview-head">
+              <span>ADJUSTED</span><span id="adjusted-info">—</span>
+            </div>
+            <div class="preview-stage">
+              <p id="adjusted-placeholder" class="preview-placeholder">
+                Adjustments appear here
+              </p>
+              <img
+                id="adjusted-preview"
+                class="hidden"
+                alt="Compressed image preview"
+              />
+            </div>
+          </article>
+        </div>
+        <p class="speed-note">
+          <strong>About quality:</strong> You can choose a higher export
+          quality, but that cannot restore details already missing from the
+          original image. PNG is lossless, so its quality slider is turned off.
+        </p>
+      </section>
+
+      <section class="info-grid" aria-label="How to compress an image">
+        <article class="info-card">
+          <span class="info-number">01</span>
+          <h3>Select pictures</h3>
+          <p>Choose one image for a preview or several for a batch ZIP.</p>
         </article>
-        <article class="preview-card">
-          <div class="preview-head"><span>ADJUSTED</span><span id="adjusted-info">—</span></div>
-          <div class="preview-stage"><p id="adjusted-placeholder" class="preview-placeholder">Adjustments appear here</p><img id="adjusted-preview" class="hidden" alt="Compressed image preview"></div>
+        <article class="info-card">
+          <span class="info-number">02</span>
+          <h3>Adjust and compare</h3>
+          <p>Change quality, width or format and preview both versions.</p>
         </article>
-      </div>
-      <p class="speed-note"><strong>About quality:</strong> You can choose a higher export quality, but that cannot restore details already missing from the original image. PNG is lossless, so its quality slider is turned off.</p>
-    </section>
+        <article class="info-card">
+          <span class="info-number">03</span>
+          <h3>Download</h3>
+          <p>Save the adjusted copy. Your original stays untouched.</p>
+        </article>
+      </section>
+    </main>
 
-    <section class="info-grid" aria-label="How to compress an image">
-      <article class="info-card"><span class="info-number">01</span><h3>Select pictures</h3><p>Choose one image for a preview or several for a batch ZIP.</p></article>
-      <article class="info-card"><span class="info-number">02</span><h3>Adjust and compare</h3><p>Change quality, width or format and preview both versions.</p></article>
-      <article class="info-card"><span class="info-number">03</span><h3>Download</h3><p>Save the adjusted copy. Your original stays untouched.</p></article>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <a class="brand footer-brand" href="index.html"><span class="brand-mark">Q</span><span>QuickShrink</span></a>
-    <p>Simple media tools, processed on your device.</p>
-    <nav class="footer-links" aria-label="Footer navigation"><a href="index.html">Video</a><a href="images.html">Images</a><a href="guides.html">Guides</a><a href="about.html">About</a><a href="terms.html">Terms &amp; rights</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav>
-  </footer>
-</body>
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="index.html"
+        ><span class="brand-mark">Q</span><span>QuickShrink</span></a
+      >
+      <p>Simple media tools, processed on your device.</p>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html">Video</a><a href="images.html">Images</a
+        ><a href="guides.html">Guides</a><a href="about.html">About</a
+        ><a href="terms.html">Terms &amp; rights</a
+        ><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a>
+      </nav>
+    </footer>
+  </body>
 </html>
-
-

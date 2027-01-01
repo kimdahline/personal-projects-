@@ -1,71 +1,131 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="QuickShrink privacy information about local media processing and the files you choose.">
-  <meta name="theme-color" content="#f7f8fc">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <title>Privacy — QuickShrink</title>
-  <link rel="manifest" href="../manifest.webmanifest">
-  <link rel="icon" href="../icon.svg" type="image/svg+xml">
-  <script>try{if(localStorage.getItem("quickshrink-theme")==="dark")document.documentElement.dataset.theme="dark"}catch{}</script>
-  <link rel="stylesheet" href="../css/style.css?v=5">
-  <link rel="stylesheet" href="../css/large.css?v=1">
-  <link rel="stylesheet" href="../css/small.css?v=2">
-  <script src="../js/pwa.js" defer></script>
-  <script src="../js/theme.js?v=1" defer></script>
-</head>
-<body>
-  <header class="site-header">
-    <a class="brand" href="index.html" aria-label="QuickShrink home"><span class="brand-mark">Q</span><span>QuickShrink</span></a>
-    <nav class="site-nav" aria-label="Main navigation">
-      <a class="nav-link" href="index.html">Video</a>
-      <a class="nav-link" href="images.html">Images</a>
-      <a class="nav-link" href="about.html">About</a>
-    <button class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Dark mode" title="Toggle dark mode"><span class="theme-switch-track" aria-hidden="true"><span class="theme-switch-thumb"></span></span><span>Dark</span></button></nav>
-    <div class="header-actions">
-      <button id="install-app" class="install-button hidden" type="button">Install app</button>
-      <span class="privacy-pill"><span class="privacy-dot"></span>Files stay on your device</span>
-    </div>
-  </header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="QuickShrink privacy information about local media processing and the files you choose."
+    />
+    <meta name="theme-color" content="#f7f8fc" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>Privacy — QuickShrink</title>
+    <link rel="manifest" href="../manifest.webmanifest" />
+    <link rel="icon" href="../icon.svg" type="image/svg+xml" />
+    <script>
+      try {
+        if (localStorage.getItem("quickshrink-theme") === "dark")
+          document.documentElement.dataset.theme = "dark";
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="../css/style.css?v=5" />
+    <link rel="stylesheet" href="../css/large.css?v=1" />
+    <link rel="stylesheet" href="../css/small.css?v=2" />
+    <script src="../js/pwa.js" defer></script>
+    <script src="../js/theme.js?v=1" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="QuickShrink home"
+        ><span class="brand-mark">Q</span><span>QuickShrink</span></a
+      >
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">Video</a>
+        <a class="nav-link" href="images.html">Images</a>
+        <a class="nav-link" href="about.html">About</a>
+        <button
+          class="theme-toggle"
+          type="button"
+          role="switch"
+          aria-checked="false"
+          aria-label="Dark mode"
+          title="Toggle dark mode"
+        >
+          <span class="theme-switch-track" aria-hidden="true"
+            ><span class="theme-switch-thumb"></span></span
+          ><span>Dark</span>
+        </button>
+      </nav>
+      <div class="header-actions">
+        <button id="install-app" class="install-button hidden" type="button">
+          Install app
+        </button>
+        <span class="privacy-pill"
+          ><span class="privacy-dot"></span>Files stay on your device</span
+        >
+      </div>
+    </header>
 
-  <main class="about-wide policy-content">
-    <section class="hero about-hero">
-      <p class="eyebrow">PRIVACY</p>
-      <h1>Your files stay <span>with you.</span></h1>
-      <p class="about-lead">This page describes how the current QuickShrink website handles media files and app data. Last updated: December 15, 2026.</p>
-    </section>
-    <section>
-      <h2>Media files</h2>
-      <p>Video, audio and image processing runs in your browser. QuickShrink's page code does not upload the media file you select to a QuickShrink server. The browser may keep temporary data in memory while processing and in local browser storage when the installed app caches site files.</p>
-      <p>Your original file remains on your device. You choose whether to download the processed copy. Closing the page or clearing the browser's site data removes temporary files and cached app files.</p>
-    </section>
-    <section>
-      <h2>Accounts and media history</h2>
-      <p>QuickShrink currently has no user accounts, profile pictures, cloud library, or server-side media history. The site does not need an account to use the tools.</p>
-    </section>
-    <section>
-      <h2>Cookies, analytics and advertising</h2>
-      <p>The current version does not include advertising or analytics scripts. If advertising, analytics or other third-party services are added later, this policy must be updated to explain what those services collect and how they use cookies or similar technologies. Applicable consent choices will also be provided where required.</p>
-    </section>
-    <section>
-      <h2>External sites</h2>
-      <p>QuickShrink may link to stock media sites and platform help pages. Those sites have their own privacy practices and terms. Review them before using their services.</p>
-    </section>
-    <section>
-      <h2>Contact and changes</h2>
-      <p>If you have a privacy question, contact us at <a href="mailto:kimdahline1@gmail.com">kimdahline1@gmail.com</a>. This policy may change when site features or services change.</p>
-    </section>
-  </main>
+    <main class="about-wide policy-content">
+      <section class="hero about-hero">
+        <p class="eyebrow">PRIVACY</p>
+        <h1>Your files stay <span>with you.</span></h1>
+        <p class="about-lead">
+          This page describes how the current QuickShrink website handles media
+          files and app data. Last updated: December 15, 2026.
+        </p>
+      </section>
+      <section>
+        <h2>Media files</h2>
+        <p>
+          Video, audio and image processing runs in your browser. QuickShrink's
+          page code does not upload the media file you select to a QuickShrink
+          server. The browser may keep temporary data in memory while processing
+          and in local browser storage when the installed app caches site files.
+        </p>
+        <p>
+          Your original file remains on your device. You choose whether to
+          download the processed copy. Closing the page or clearing the
+          browser's site data removes temporary files and cached app files.
+        </p>
+      </section>
+      <section>
+        <h2>Accounts and media history</h2>
+        <p>
+          QuickShrink currently has no user accounts, profile pictures, cloud
+          library, or server-side media history. The site does not need an
+          account to use the tools.
+        </p>
+      </section>
+      <section>
+        <h2>Cookies, analytics and advertising</h2>
+        <p>
+          The current version does not include advertising or analytics scripts.
+          If advertising, analytics or other third-party services are added
+          later, this policy must be updated to explain what those services
+          collect and how they use cookies or similar technologies. Applicable
+          consent choices will also be provided where required.
+        </p>
+      </section>
+      <section>
+        <h2>External sites</h2>
+        <p>
+          QuickShrink may link to stock media sites and platform help pages.
+          Those sites have their own privacy practices and terms. Review them
+          before using their services.
+        </p>
+      </section>
+      <section>
+        <h2>Contact and changes</h2>
+        <p>
+          If you have a privacy question, contact us at
+          <a href="mailto:kimdahline1@gmail.com">kimdahline1@gmail.com</a>. This
+          policy may change when site features or services change.
+        </p>
+      </section>
+    </main>
 
-  <footer class="site-footer">
-    <a class="brand footer-brand" href="index.html"><span class="brand-mark">Q</span><span>QuickShrink</span></a>
-    <p>Simple media tools, processed on your device.</p>
-    <nav class="footer-links" aria-label="Footer navigation"><a href="index.html">Video</a><a href="images.html">Images</a><a href="guides.html">Guides</a><a href="about.html">About</a><a href="terms.html">Terms &amp; rights</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav>
-  </footer>
-</body>
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="index.html"
+        ><span class="brand-mark">Q</span><span>QuickShrink</span></a
+      >
+      <p>Simple media tools, processed on your device.</p>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html">Video</a><a href="images.html">Images</a
+        ><a href="guides.html">Guides</a><a href="about.html">About</a
+        ><a href="terms.html">Terms &amp; rights</a
+        ><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a>
+      </nav>
+    </footer>
+  </body>
 </html>
-
-
-

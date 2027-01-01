@@ -1,9 +1,23 @@
 @media (min-width: 701px) {
-  .site-header { width: min(1160px, calc(100% - 64px)); }
-  main { width: min(960px, calc(100% - 64px)); }
-  .tool-card { padding: clamp(32px, 4vw, 44px); }
-  .hero { padding-top: clamp(66px, 8vw, 92px); }
-  .about-hero { padding-bottom: 38px; }
-  .about-wide { width: min(960px, calc(100% - 64px)); }
-  .site-footer { width: min(1160px, calc(100% - 64px)); }
+  .site-header {
+    width: min(1160px, calc(100% - 64px));
+  }
+  main {
+    width: min(960px, calc(100% - 64px));
+  }
+  .tool-card {
+    padding: clamp(32px, 4vw, 44px);
+  }
+  .hero {
+    padding-top: clamp(66px, 8vw, 92px);
+  }
+  .about-hero {
+    padding-bottom: 38px;
+  }
+  .about-wide {
+    width: min(960px, calc(100% - 64px));
+  }
+  .site-footer {
+    width: min(1160px, calc(100% - 64px));
+  }
 }

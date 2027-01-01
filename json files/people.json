@@ -1,0 +1,22 @@
+[{
+     "name": "spongbob",
+    "age": 30,
+    "isEmploymed":true
+},
+{
+ "name": "Dahline",
+    "age": 20,
+    "isEmploymed":false
+},
+{
+     "name": "love ",
+    "age": 22,
+    "isEmploymed":true
+},
+{
+     "name": "sandy",
+    "age": 27,
+    "isEmploymed":false
+}
+
+]

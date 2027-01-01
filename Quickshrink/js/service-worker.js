@@ -1,4 +1,4 @@
-const CACHE_NAME = 'quickshrink-shell-v6';
+const CACHE_NAME = "quickshrink-shell-v6";
 const APP_FILES = [
   "./",
   "./index.html",
@@ -35,37 +35,47 @@ const APP_FILES = [
   "./css/small.css?v=2",
   "./js/theme.js?v=1",
   "./js/image.js?v=2",
-  "./js/app.js?v=4"
+  "./js/app.js?v=4",
 ];
 
-self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_FILES)));
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_FILES)),
+  );
   self.skipWaiting();
 });
 
-self.addEventListener('activate', (event) => {
+self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then((keys) => Promise.all(
-      keys.filter((key) => key.startsWith('quickshrink-') && key !== CACHE_NAME)
-        .map((key) => caches.delete(key)),
-    )).then(() => self.clients.claim()),
+    caches
+      .keys()
+      .then((keys) =>
+        Promise.all(
+          keys
+            .filter(
+              (key) => key.startsWith("quickshrink-") && key !== CACHE_NAME,
+            )
+            .map((key) => caches.delete(key)),
+        ),
+      )
+      .then(() => self.clients.claim()),
   );
 });
 
-self.addEventListener('fetch', (event) => {
+self.addEventListener("fetch", (event) => {
   const request = event.request;
-  if (request.method !== 'GET') return;
+  if (request.method !== "GET") return;
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  const isMediaEngine = url.pathname.endsWith('/ffmpeg-core.wasm');
+  const isMediaEngine = url.pathname.endsWith("/ffmpeg-core.wasm");
   if (isMediaEngine) {
     event.respondWith(cacheFirst(request));
     return;
   }
 
-  if (request.mode === 'navigate') {
+  if (request.mode === "navigate") {
     event.respondWith(networkFirst(request));
     return;
   }
@@ -93,10 +103,10 @@ async function networkFirst(request) {
     }
     return response;
   } catch {
-    return await caches.match(request)
-      || await caches.match('./html/index.html')
-      || Response.error();
+    return (
+      (await caches.match(request)) ||
+      (await caches.match("./html/index.html")) ||
+      Response.error()
+    );
   }
 }
-
-
