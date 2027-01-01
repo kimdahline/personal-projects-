@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 Personal Planner</title><link rel="stylesheet" href="styles/small.css"><link rel="stylesheet" href="styles/large.css"></head>
+<body class="p-body"><div id="pSetup" class="p-setup" hidden>
+  <section class="p-welcome" aria-labelledby="pWelcomeTitle">
+    <h1 id="pWelcomeTitle">Welcome to your 2027 Planner</h1>
+    <p class="p-sub">Let's make it yours in less than a minute.</p>
+    <div class="p-progress" id="pProgress" aria-label="Setup progress"></div>
+    <div id="pStepContent"></div>
+  </section>
+</div>
+<div id="pApp" class="p-app" hidden>
+  <aside class="p-sidebar" aria-label="Planner navigation">
+    <div class="p-brand"><span class="p-brand-text">2027</span><button id="pCollapse" class="p-icon-button" aria-label="Collapse sidebar" aria-expanded="true">‹</button><button id="pMobileMenu" class="p-mobile-menu" aria-label="Open menu" aria-expanded="false" aria-controls="pNav">☰</button></div>
+    <nav id="pNav" class="p-nav"></nav>
+    <div class="p-sidebar-bottom">
+      <div id="pThemes" class="p-theme-mini" aria-label="Switch theme"></div>
+    </div>
+  </aside>
+  <main class="p-main">
+    <section id="pHome" class="p-page" aria-label="Home">
+      <div class="p-hero">
+        <div class="p-hero-art" aria-hidden="true"><img id="pHeroPhoto" alt=""></div>
+        <div class="p-hero-copy"><h1 id="pGreeting"></h1><time id="pClock" class="p-clock"></time><p id="pDate"></p></div>
+        <div class="p-timeline"><div id="pDayLabel"></div><div class="p-track"><span id="pTrackDot"></span></div><div id="pMonths" class="p-months"></div></div>
+      </div>
+      <div class="p-home-grid">
+        <article class="p-card p-schedule"><div class="p-card-head"><h2>Today's schedule</h2><button id="pAddSchedule" class="p-button">Add</button></div><div id="pScheduleList"></div></article>
+        <article class="p-card p-dark"><div class="p-card-head"><h2>Steps</h2></div><div id="pStepsRing" class="p-ring"><div><strong id="pStepsValue">0</strong><small id="pStepsGoal"></small></div></div><div class="p-counter"><button id="pStepsMinus" aria-label="Subtract 100 steps">−</button><button id="pStepsPlus" aria-label="Add 100 steps">+</button></div>
+          <label class="p-metric-field">Steps today<input id="pStepsInput" type="number" min="0" step="1" inputmode="numeric"></label>
+          <p class="p-motivation">🚶 Every step counts! Walking is great exercise for your body and mind. Keep it up! 💪</p>
+          <button id="pMotionButton" class="p-button">Enable motion counting</button><p id="pMotionStatus" class="p-motion-status" role="status"></p>
+        </article>
+        <article class="p-card p-water"><div class="p-card-head"><h2>Water</h2></div>
+          <div class="p-glass" aria-hidden="true">
+            <svg viewBox="0 0 90 130">
+              <defs>
+                <clipPath id="pGlassClip"><path d="M9 11 Q45 17 81 11 L70 115 Q68 123 45 123 Q22 123 20 115Z"/></clipPath>
+                <linearGradient id="pWaterGradient"><stop stop-color="#579ab9"/><stop offset=".5" stop-color="#a5dfeb"/><stop offset="1" stop-color="#579ab9"/></linearGradient>
+              </defs>
+              <g clip-path="url(#pGlassClip)">
+                <rect id="pWaterFill" x="8" y="123" width="74" height="0" fill="url(#pWaterGradient)"/>
+                <g id="pWaterBubbles" fill="none" stroke="white" opacity="0"><circle cx="32" cy="111" r="2.5"/><circle cx="54" cy="104" r="2"/><circle cx="44" cy="115" r="1.5"/></g>
+              </g>
+              <path d="M9 11 L20 115 Q22 123 45 123 Q68 123 70 115 L81 11" fill="none" stroke="#82a5b1" stroke-opacity=".7" stroke-width="2"/>
+              <ellipse cx="45" cy="11" rx="36" ry="5" fill="#fff" fill-opacity=".28" stroke="#82a5b1" stroke-opacity=".7"/>
+              <path d="M16 25 L25 105" stroke="#fff" stroke-opacity=".8" stroke-width="3" stroke-linecap="round"/>
+              <path d="M72 31 l-6 1 m5 10 -6 1 m5 10 -6 1 m5 10 -6 1 m5 10 -6 1" stroke="#82a5b1" stroke-opacity=".6"/>
+            </svg>
+          </div><p id="pWaterLabel" class="p-water-label"></p><progress id="pWaterProgress" class="p-water-progress" max="6" value="0" aria-label="Water goal progress"></progress><p id="pWaterPercent" class="p-water-percent"></p><div class="p-counter"><button id="pWaterMinus" aria-label="Remove a cup">−</button><button id="pWaterPlus" aria-label="Add a cup">+</button></div>
+          <label class="p-metric-field">Cups today<input id="pWaterInput" type="number" min="0" step="1" inputmode="numeric"></label>
+          <p id="pWaterMessage" class="p-motivation" role="status"></p>
+        </article>
+        <article class="p-card p-todos"><div class="p-card-head"><h2>Top to-dos</h2><button id="pOpenTodo" class="p-button">Open planner</button></div><div id="pTodoList"></div></article>
+      </div>
+    </section>
+    <section id="pCalendar" class="p-page" aria-label="Calendar" hidden>
+      <div class="p-card p-calendar-card">
+        <div class="p-calendar-header">
+          <h1>Calendar</h1>
+          <div class="p-inline">
+            <button id="pPrevMonth" class="p-icon-button" aria-label="Previous month">‹</button>
+            <h2 id="pMonthTitle"></h2>
+            <button id="pNextMonth" class="p-icon-button" aria-label="Next month">›</button>
+            <button id="pCalendarToday" class="p-button">Today</button>
+          </div>
+        </div>
+        <div class="p-weekdays" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+        <div id="pCalendarGrid" class="p-calendar-grid" aria-label="Choose a day"></div>
+      </div>
+      <div class="p-card p-day-card">
+        <div class="p-card-head"><h2 id="pSelectedDate" tabindex="-1"></h2><button id="pAddEvent" class="p-primary">Add event</button></div>
+        <h3>Events</h3><div id="pDayEvents"></div>
+        <h3>To-dos due</h3><div id="pDayTasks"></div>
+      </div>
+      <div class="p-card p-day-card"><h2>⭐ Special Days / Events</h2><div id="pSpecialDays"></div></div>
+      <section id="pMissedHistory" class="p-card p-day-card" aria-labelledby="pMissedTitle">
+        <div class="p-card-head"><h2 id="pMissedTitle" tabindex="-1">Missed history <span id="pMissedCount" class="p-chip">0</span></h2>
+          <button id="pClearMissed" class="p-button p-danger" type="button">Clear all missed</button></div>
+        <p class="p-missed-encourage">A fresh start is always possible. Reschedule what matters and keep going. 🌱</p>
+        <div id="pMissedList"></div>
+      </section>
+    </section>
+    <section id="pTodo" class="p-page" hidden>
+      <div class="pt-shell">
+  <div class="pt-heading"><h1>To-do planner</h1></div>
+  <div class="pt-navigation">
+    <nav class="pt-tabs" aria-label="To-do planner views">
+      <button type="button" data-pt-tab="daily">Daily</button><button type="button" data-pt-tab="weekly">Weekly</button>
+      <button type="button" data-pt-tab="monthly">Monthly</button><button type="button" data-pt-tab="yearly">Yearly</button>
+    </nav>
+    <div id="ptStickyBar" class="pm-sticky-bar" hidden><span id="ptStickyTitle"></span><button id="ptStickyAction" type="button" class="p-primary"></button></div>
+  </div>
+  <div class="pt-secondary-nav"><button type="button" class="p-button" data-pt-tab="notes">Notes Page</button>
+  <button id="ptAchievementsBar" class="pt-achievements-bar" type="button">🎉 Achieved Goals <span id="ptAchievementsBadge" hidden></span></button>
+  <button id="ptFavoritesBar" class="pt-favorites-bar" type="button">♡ Favourites</button>
+  </div>
+  <div id="ptContent"></div>
+</div>
+<dialog id="ptEditor" class="p-dialog">
+  <form id="ptEditorForm">
+    <h2 id="ptEditorTitle"></h2><div id="ptEditorFields"></div>
+    <p id="ptEditorError" class="p-error" role="alert"></p>
+    <div class="p-inline"><button id="ptEditorCancel" type="button" class="p-button">Cancel</button><button class="p-primary">Save</button></div>
+  </form>
+</dialog>
+
+      <div hidden>
+    <div class="app-shell">
+      <!-- ==================================
+         PLANNER HEADER
+    =================================== -->
+
+      <header class="planner-header">
+        <div class="header-accent" aria-hidden="true">🌿</div>
+
+        <div class="header-center">
+          <h1 id="viewTitle" class="planner-title">Daily To-Do List</h1>
+
+          <div class="title-divider" aria-hidden="true">
+            <span class="line"></span>
+            <span>♡</span>
+            <span class="line"></span>
+          </div>
+
+          <p id="currentDateLabel" class="subtitle-date"></p>
+        </div>
+
+        <div class="header-accent" aria-hidden="true">☕</div>
+      </header>
+
+      <!-- ==================================
+         LIVE LOCAL CLOCK
+         Visible on every planner page
+    =================================== -->
+
+      <section class="live-clock-card" aria-label="Live local date and time">
+        <div class="clock-icon" aria-hidden="true">
+          <svg
+            width="28"
+            height="28"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="12" cy="12" r="9"></circle>
+
+            <path d="M12 7v5l3.5 2"></path>
+          </svg>
+        </div>
+
+        <div class="clock-info">
+          <span class="clock-label"> Local Time </span>
+
+          <time id="liveClockTime" class="clock-time" aria-live="off">
+            --:--:--
+          </time>
+
+          <span id="liveClockDate" class="clock-date"></span>
+
+          <span id="liveClockZone" class="clock-zone"></span>
+        </div>
+
+        <div class="clock-status" aria-hidden="true">
+          <span class="clock-dot"></span>
+
+          Live
+        </div>
+      </section>
+
+      <!-- ==================================
+         NAVIGATION
+    =================================== -->
+
+      <nav class="timeframe-nav" aria-label="Planner views">
+        <button
+          type="button"
+          class="nav-tab active"
+          data-view="daily"
+          aria-pressed="true"
+        >
+          Daily
+        </button>
+
+        <button
+          type="button"
+          class="nav-tab"
+          data-view="weekly"
+          aria-pressed="false"
+        >
+          Weekly
+        </button>
+
+        <button
+          type="button"
+          class="nav-tab"
+          data-view="monthly"
+          aria-pressed="false"
+        >
+          Monthly
+        </button>
+
+        <button
+          type="button"
+          class="nav-tab"
+          data-view="yearly"
+          aria-pressed="false"
+        >
+          Yearly
+        </button>
+
+        <button
+          type="button"
+          class="nav-tab notes-tab"
+          data-view="notes"
+          aria-pressed="false"
+        >
+          Notes Page
+        </button>
+      </nav>
+
+      <main>
+        <!-- ==================================
+           MAIN PLANNER
+      =================================== -->
+
+        <div id="plannerView" class="planner-grid">
+          <!-- ==================================
+             SCHEDULE
+        =================================== -->
+
+          <section class="card schedule-card" aria-labelledby="scheduleHeading">
+            <div class="card-header">
+              <span aria-hidden="true">📅</span>
+
+              <h2 id="scheduleHeading">Schedule</h2>
+            </div>
+
+            <div class="card-body">
+              <p class="card-hint">
+                Write your plans and tick the checkbox when finished. Changes
+                save automatically.
+              </p>
+
+              <div id="scheduleList"></div>
+            </div>
+          </section>
+
+          <!-- ==================================
+             RIGHT COLUMN
+        =================================== -->
+
+          <div class="right-column">
+            <!-- ==================================
+               TOP 3 PRIORITIES
+          =================================== -->
+
+            <section
+              class="card priorities-card"
+              aria-labelledby="priorityHeading"
+            >
+              <div class="card-header">
+                <span aria-hidden="true">🎯</span>
+
+                <h2 id="priorityHeading">Top 3 Priorities</h2>
+
+                <span id="priorityCounter" class="badge-count"> 0/0 done </span>
+              </div>
+
+              <div class="card-body">
+                <p class="card-hint">
+                  Add, edit, complete or delete your priorities.
+                </p>
+
+                <div id="priorityList"></div>
+              </div>
+            </section>
+
+            <!-- ==================================
+               TO-DO LIST
+          =================================== -->
+
+            <section class="card todo-card" aria-labelledby="todoHeading">
+              <div class="card-header">
+                <span aria-hidden="true">☑️</span>
+
+                <h2 id="todoHeading">To-Do List</h2>
+
+                <span id="taskCounter" class="badge-count"> 0/0 done </span>
+              </div>
+
+              <div class="card-body">
+                <form id="todoForm" class="add-form">
+                  <input
+                    id="todoInput"
+                    type="text"
+                    aria-label="New task"
+                    placeholder="What do you want to plan?"
+                    required
+                  />
+
+                  <input id="todoDueDate" class="p-task-date" type="date" aria-label="To-do due date (optional)" title="Optional due date"><button type="submit" class="btn-add">+ Add</button>
+                </form>
+
+                <ul id="todoList" class="item-list"></ul>
+
+                <div class="list-actions">
+                  <button
+                    type="button"
+                    id="toggleCompletedBtn"
+                    class="btn-link"
+                  >
+                    Hide completed
+                  </button>
+
+                  <button
+                    type="button"
+                    id="clearSelectedBtn"
+                    class="btn-small btn-delete"
+                    disabled
+                  >
+                    Clear selected
+                  </button>
+                </div>
+
+                <p class="card-hint selection-hint">
+                  Complete a task, then tick Select beside it to clear it.
+                </p>
+              </div>
+            </section>
+
+            <!-- ==================================
+               QUICK NOTES
+          =================================== -->
+
+            <section
+              class="card quick-notes-card"
+              aria-labelledby="quickHeading"
+            >
+              <div class="card-header">
+                <span aria-hidden="true">📝</span>
+
+                <h2 id="quickHeading">Notes</h2>
+              </div>
+
+              <div class="card-body">
+                <form id="quickNoteForm" class="add-form">
+                  <input
+                    id="quickNoteInput"
+                    type="text"
+                    aria-label="New quick note"
+                    placeholder="Add a reminder or idea..."
+                    required
+                  />
+
+                  <button type="submit" class="btn-add">+ Add</button>
+                </form>
+
+                <ul id="quickNotesList" class="item-list"></ul>
+
+                <div class="list-actions">
+                  <button type="button" id="toggleNotesBtn" class="btn-link">
+                    Hide completed
+                  </button>
+
+                  <button
+                    type="button"
+                    id="restartNotesBtn"
+                    class="btn-small"
+                    disabled
+                  >
+                    ↻ Restart completed
+                  </button>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <!-- ==================================
+           NOTES PAGE
+      =================================== -->
+
+        <section
+          id="notesPageView"
+          class="card hidden"
+          aria-labelledby="vaultHeading"
+        >
+          <div class="card-header">
+            <span aria-hidden="true">📓</span>
+
+            <h2 id="vaultHeading">Personal Notes &amp; Information Vault</h2>
+          </div>
+
+          <div class="card-body">
+            <form id="vaultNoteForm" class="vault-form">
+              <input
+                id="vaultTitle"
+                type="text"
+                aria-label="Note title"
+                placeholder="Note title..."
+                required
+              />
+
+              <textarea
+                id="vaultContent"
+                rows="4"
+                aria-label="Note content"
+                placeholder="Write your note here..."
+                required
+              ></textarea>
+
+              <button type="submit" class="btn-primary">Save Note</button>
+            </form>
+
+            <div class="list-actions vault-actions">
+              <button type="button" id="toggleVaultBtn" class="btn-link">
+                Hide completed
+              </button>
+
+              <button
+                type="button"
+                id="restartVaultBtn"
+                class="btn-small"
+                disabled
+              >
+                ↻ Restart completed
+              </button>
+            </div>
+
+            <div id="vaultNotesGrid" class="vault-grid"></div>
+          </div>
+        </section>
+      </main>
+
+      <!-- ==================================
+         SAVE STATUS
+    =================================== -->
+
+      <footer class="planner-footer">
+        <span id="storageStatus" role="status"> Saved locally </span>
+      </footer>
+    </div>
+
+    <!-- JavaScript -->
+    </div>
+    </section>
+    <section id="pSettings" class="p-page" hidden>
+      <div class="p-card p-settings-card"><h1>Settings and backup</h1>
+        <p id="pSaveStatus" class="p-save" role="status">Changes are saved in this browser.</p>
+        <form id="pNameForm"><label for="pSettingsName">Change name</label><div class="p-inline"><input id="pSettingsName" placeholder="Your name" maxlength="60"><button class="p-primary">Save name</button></div></form>
+        <h2>Change theme</h2><div id="pSettingsThemes" class="p-theme-grid"></div>
+        <h2>Sound</h2><label class="pt-switch"><input id="pSoundToggle" type="checkbox" role="switch"> Achievement chime</label>
+        <label class="pt-switch"><input id="pCelebrationSound" type="checkbox" role="switch"> Top priority celebration sound</label>
+        <h2>Setup and data</h2><div class="p-inline"><button id="pRestart" class="p-button">Restart setup</button><button id="pReset" class="p-button p-danger">Reset planner</button></div>
+        <h2>Backup</h2><div class="p-inline"><button id="pDownload" class="p-button">Download backup</button><button id="pRestore" class="p-button">Restore backup</button><input id="pRestoreFile" type="file" accept="application/json,.json" hidden></div>
+      </div>
+    </section>
+  </main>
+</div>
+<dialog id="pScheduleDialog" class="p-dialog"><form id="pScheduleForm"><h2 id="pEventTitle">Add to today's schedule</h2><label for="pScheduleText">Title</label><input id="pScheduleText" required maxlength="120" placeholder="What are you planning?"><label id="pEventDateLabel" for="pEventDate">Date</label><input id="pEventDate" type="date" required><label for="pScheduleTime">Start time</label><input id="pScheduleTime" type="time" required><label id="pEventEndLabel" for="pEventEnd">End time</label><input id="pEventEnd" type="time" required><label id="pEventSpecialLabel" class="pt-switch"><input id="pEventSpecial" type="checkbox" role="switch">⭐ Special event</label><p id="pEventError" class="p-error" role="alert"></p><div class="p-inline"><button type="button" id="pScheduleCancel" class="p-button">Cancel</button><button id="pEventSave" class="p-primary">Add plan</button></div></form></dialog>
+<dialog id="pDueDialog" class="p-dialog"><form id="pDueForm"><h2>To-do due date</h2><label for="pDueInput">Due date</label><input id="pDueInput" type="date"><div class="p-inline"><button id="pDueCancel" type="button" class="p-button">Cancel</button><button class="p-primary">Save date</button></div></form></dialog>
+<dialog id="pRescheduleDialog" class="p-dialog"><form id="pRescheduleForm">
+  <h2>Reschedule</h2><label for="pRescheduleDate">New date</label><input id="pRescheduleDate" type="date" required>
+  <div class="p-inline"><button id="pRescheduleCancel" type="button" class="p-button">Cancel</button><button class="p-primary">Save date</button></div>
+</form></dialog>
+<div id="pToast" class="p-toast" role="status" aria-live="polite"></div>
+<div id="ptAchievementToast" class="pt-achievement-toast" role="status" aria-live="polite" hidden>
+  <span id="ptAchievementMessage"></span><button id="ptAchievementClose" aria-label="Dismiss achievement">×</button>
+</div>
+
+<script src="javascript/app.js"></script><script src="javascript/todo.js"></script><script src="javascript/home.js"></script></body></html>

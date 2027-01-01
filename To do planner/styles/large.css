@@ -1,0 +1,228 @@
+/* ========================================
+   DESKTOP AND TABLET STYLING
+======================================== */
+
+@media (min-width: 821px) {
+
+  /* ======================================
+     GENERAL
+  ====================================== */
+
+  body {
+    padding: 22px;
+  }
+
+  /* ======================================
+     PLANNER HEADER
+  ====================================== */
+
+  .planner-header {
+    padding: 16px 24px 12px;
+  }
+
+  .title-divider .line {
+    width: 96px;
+  }
+
+  .header-accent {
+    width: 58px;
+    height: 58px;
+
+    font-size: 2.1rem;
+  }
+
+  /* ======================================
+     PROFESSIONAL LIVE CLOCK
+  ====================================== */
+
+  .live-clock-card {
+    gap: 18px;
+
+    margin: 16px 0 22px;
+    padding: 18px 24px;
+
+    border-radius: 20px;
+  }
+
+  .clock-icon {
+    width: 58px;
+    height: 58px;
+
+    border-radius: 18px;
+  }
+
+  .clock-icon svg {
+    width: 31px;
+    height: 31px;
+  }
+
+  .clock-time {
+    font-size: 2.1rem;
+  }
+
+  .clock-label {
+    font-size: 0.78rem;
+  }
+
+  .clock-date {
+    font-size: 0.9rem;
+  }
+
+  .clock-zone {
+    font-size: 0.8rem;
+  }
+
+  .clock-status {
+    padding: 7px 14px;
+
+    font-size: 0.8rem;
+  }
+
+  /* ======================================
+     NAVIGATION
+  ====================================== */
+
+  .timeframe-nav {
+    gap: 10px;
+
+    margin: 18px 0 24px;
+  }
+
+  .nav-tab {
+    padding: 9px 20px;
+
+    font-size: 0.92rem;
+  }
+
+  /* ======================================
+     TWO-COLUMN PLANNER
+  ====================================== */
+
+  .planner-grid {
+    grid-template-columns:
+      minmax(0, 1.05fr)
+      minmax(0, 1fr);
+
+    gap: 22px;
+  }
+
+  .right-column {
+    gap: 22px;
+  }
+
+  /* ======================================
+     CARDS
+  ====================================== */
+
+  .card-header {
+    padding: 12px 18px;
+  }
+
+  .card-header h2 {
+    font-size: 1.18rem;
+  }
+
+  .card-body {
+    padding: 14px 16px;
+  }
+
+  /* ======================================
+     SCHEDULE
+  ====================================== */
+
+  .schedule-row {
+    grid-template-columns:
+      94px
+      minmax(0, 1fr)
+      26px;
+
+    min-height: 44px;
+  }
+
+  .schedule-time {
+    font-size: 0.85rem;
+  }
+
+  /* ======================================
+     PRIORITIES
+  ====================================== */
+
+  .priority-item {
+    gap: 10px;
+
+    padding: 12px 0;
+  }
+
+  .priority-actions {
+    gap: 7px;
+  }
+
+  /* ======================================
+     NOTES
+  ====================================== */
+
+  .vault-grid {
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(260px, 1fr)
+    );
+
+    gap: 14px;
+  }
+
+  .vault-note-card {
+    padding: 16px;
+  }
+
+  /* ======================================
+     LIST BUTTONS
+  ====================================== */
+
+  .item-buttons {
+    gap: 7px;
+  }
+
+  .list-item {
+    padding: 10px 4px;
+  }
+
+  /* ======================================
+     FOOTER
+  ====================================== */
+
+  .planner-footer {
+    padding: 22px 0 10px;
+  }
+
+}
+@media(min-width:821px){
+ .p-app{grid-template-columns:210px minmax(0,1fr);gap:clamp(18px,3vw,42px);padding:16px 22px;align-items:start}
+ .p-sidebar{position:sticky;top:16px;min-height:calc(100vh - 32px);display:flex;flex-direction:column;padding:17px 13px}
+ .p-nav{display:flex;flex-direction:column;gap:4px}.p-nav button{width:100%;padding:10px 12px}
+ .p-sidebar-bottom{margin-top:auto;padding-top:14px}
+ .p-app.is-collapsed{grid-template-columns:68px minmax(0,1fr)}
+ .is-collapsed .p-sidebar{padding:12px 8px;align-items:center}
+ .is-collapsed .p-brand-text,.is-collapsed .p-nav-label,.is-collapsed .p-save{display:none}
+ .is-collapsed .p-nav button{justify-content:center;padding:10px 6px}
+ .is-collapsed .p-theme-mini{justify-content:center}.is-collapsed .p-theme-mini button{width:24px;height:23px}
+ .p-hero{min-height:280px}.p-hero-art{left:52%}.p-hero h1{font-size:clamp(2.3rem,4.2vw,3.5rem)}
+ .p-home-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,2fr);gap:16px}
+ .p-schedule{grid-column:3;grid-row:1}.p-dark{grid-column:1;grid-row:1}.p-water{grid-column:2;grid-row:1}.p-todos{grid-column:1/-1}
+ .p-card{padding:19px}.p-ring{width:min(100%,170px)}
+}
+
+@media(min-width:821px){
+ .p-calendar-day,.p-calendar-blank{min-height:clamp(75px,9vw,120px)}
+ .p-calendar-day{padding:10px;gap:5px}
+ .p-calendar-grid,.p-weekdays{gap:7px}
+ .p-calendar-event,.p-calendar-task,.p-calendar-more{font-size:.78rem}
+}
+
+@media(min-width:821px){
+ .pt-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start;gap:18px}
+ .pt-side{gap:18px}
+ .pt-plan-row{grid-template-columns:105px minmax(0,1fr);align-items:start;gap:8px}
+ .pt-row-actions{grid-column:2}
+ .pt-entry-form{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pt-entry-form .p-error,.pt-entry-form .p-primary{grid-column:1/-1}
+}
