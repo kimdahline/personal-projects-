@@ -1,4 +1,4 @@
-const CACHE_NAME = "quickshrink-shell-v6";
+const CACHE_NAME = "quickshrink-shell-v7";
 const APP_FILES = [
   "./",
   "./index.html",
@@ -67,7 +67,11 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
 
   const url = new URL(request.url);
-  if (url.origin !== self.location.origin) return;
+  if (
+    url.origin !== self.location.origin ||
+    !request.url.startsWith(self.registration.scope)
+  )
+    return;
 
   const isMediaEngine = url.pathname.endsWith("/ffmpeg-core.wasm");
   if (isMediaEngine) {

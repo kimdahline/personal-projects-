@@ -1,10 +1,10 @@
 {
-  "id": "./",
+  "id": "/personal-projects-/To%20do%20planner/",
   "name": "To do planner",
   "short_name": "To do planner",
   "description": "Your personal planner for tasks, goals and daily habits.",
-  "start_url": "./index.html",
-  "scope": "./",
+  "start_url": "/personal-projects-/To%20do%20planner/index.html",
+  "scope": "/personal-projects-/To%20do%20planner/",
   "display": "standalone",
   "background_color": "#f5f2e9",
   "theme_color": "#315549",

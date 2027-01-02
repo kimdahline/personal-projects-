@@ -1,16 +1,16 @@
 {
-  "id": "./",
+  "id": "/personal-projects-/Quickshrink/",
   "name": "QuickShrink Media Tools",
   "short_name": "QuickShrink",
   "description": "Private video, audio and image tools that run in your browser.",
-  "start_url": "./html/index.html",
-  "scope": "./",
+  "start_url": "/personal-projects-/Quickshrink/html/index.html",
+  "scope": "/personal-projects-/Quickshrink/",
   "display": "standalone",
   "background_color": "#f7f8fc",
   "theme_color": "#f7f8fc",
   "icons": [
     {
-      "src": "./icon.svg",
+      "src": "/personal-projects-/Quickshrink/icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
