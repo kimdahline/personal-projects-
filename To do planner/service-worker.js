@@ -1,5 +1,5 @@
 // Update this version when changing the list of offline files.
-const VERSION = "v1";
+const VERSION = "v4";
 const PREFIX =
   "personal-planner-" + encodeURIComponent(self.registration.scope) + "-";
 const CACHE = PREFIX + VERSION;
@@ -13,14 +13,16 @@ const FILES = [
   "./javascript/steps.js",
   "./javascript/steps-ui.js",
   "./javascript/home.js",
-  "./styles/small.css",
+  "./styles/small.css?v=4",
   "./styles/large.css",
   "./styles/home-cards.css",
   "./styles/install.css",
-  "./planner-icons/planner-192.png",
-  "./planner-icons/planner-512.png",
-  "./planner-icons/planner-maskable.png",
-  "./planner-icons/apple-touch-icon.png",
+  "./planner-assets/logo.png?v=3",
+  "./planner-assets/logo-icon.png?v=4",
+  "./planner-icons/planner-192.png?v=3",
+  "./planner-icons/planner-512.png?v=3",
+  "./planner-icons/planner-maskable.png?v=3",
+  "./planner-icons/apple-touch-icon.png?v=3",
   "./images/autum-art.jpeg",
   "./images/koi-art.jpeg",
   "./images/spring-art.jpeg",

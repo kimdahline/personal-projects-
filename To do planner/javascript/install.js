@@ -2,6 +2,8 @@
   const button = document.getElementById("pInstallApp");
   const status = document.getElementById("pInstallStatus");
   const guide = document.getElementById("pInstallGuide");
+  const toolbar = document.getElementById("pInstallToolbar");
+  const quickInstall = document.getElementById("pQuickInstall");
   let prompt;
   const installed = () =>
     window.matchMedia("(display-mode: standalone)").matches ||
@@ -9,6 +11,7 @@
   function update() {
     if (installed()) {
       button.hidden = true;
+      toolbar.hidden = true;
       status.textContent = "Planner is installed on this device.";
       guide.hidden = true;
     }
@@ -21,12 +24,19 @@
   window.addEventListener("appinstalled", () => {
     prompt = null;
     button.hidden = true;
+    toolbar.hidden = true;
     status.textContent = "Planner was installed successfully.";
   });
-  button.addEventListener("click", async () => {
+  async function install(fromToolbar) {
     if (!prompt) {
+      if (fromToolbar) {
+        document
+          .querySelector('#pNav button[aria-label="Settings and backup"]')
+          ?.click();
+      }
       guide.hidden = false;
       guide.open = true;
+      guide.querySelector("summary")?.focus();
       return;
     }
     const current = prompt;
@@ -37,7 +47,9 @@
     } catch {
       guide.open = true;
     }
-  });
+  }
+  button.addEventListener("click", () => install(false));
+  quickInstall.addEventListener("click", () => install(true));
   update();
   if (
     "serviceWorker" in navigator &&

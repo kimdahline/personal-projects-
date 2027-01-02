@@ -30,3 +30,36 @@
 .p-install-panel [hidden] {
   display: none !important;
 }
+
+.p-install-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0 0 0.8rem;
+}
+.p-install-toolbar[hidden] {
+  display: none;
+}
+.p-install-shortcut {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--p-line);
+  border-radius: 999px;
+  background: var(--p-glass);
+  color: var(--p-ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.p-install-shortcut svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+.p-install-shortcut:hover {
+  border-color: var(--p-accent);
+}
+.p-install-shortcut:focus-visible {
+  outline: 2px solid var(--p-accent);
+  outline-offset: 3px;
+}

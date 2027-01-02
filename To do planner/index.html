@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>2027 Personal Planner</title>
+    <title>To do planner</title>
     <meta name="theme-color" content="#315549" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -12,16 +12,16 @@
     <link
       rel="apple-touch-icon"
       sizes="180x180"
-      href="./planner-icons/apple-touch-icon.png"
+      href="./planner-icons/apple-touch-icon.png?v=3"
     />
     <link
       rel="icon"
       type="image/png"
-      sizes="192x192"
-      href="./planner-icons/planner-192.png"
+      sizes="475x475"
+      href="./planner-assets/logo-icon.png?v=4"
     />
     <link rel="stylesheet" href="styles/install.css" />
-    <link rel="stylesheet" href="styles/small.css" />
+    <link rel="stylesheet" href="styles/small.css?v=4" />
     <link rel="stylesheet" href="styles/large.css" />
     <link rel="stylesheet" href="styles/home-cards.css" />
   </head>
@@ -41,7 +41,21 @@
     <div id="pApp" class="p-app" hidden>
       <aside class="p-sidebar" aria-label="Planner navigation">
         <div class="p-brand">
-          <span class="p-brand-text">2027</span
+          <span class="p-brand-logo-frame">
+            <img
+              class="p-brand-logo-full"
+              src="./planner-assets/logo.png?v=3"
+              alt="To Do Planner"
+              width="537"
+              height="620"
+            />
+            <img
+              class="p-brand-logo-icon"
+              src="./planner-assets/logo-icon.png?v=4"
+              alt=""
+              width="475"
+              height="475"
+            /> </span
           ><button
             id="pCollapse"
             class="p-icon-button"
@@ -69,6 +83,22 @@
         </div>
       </aside>
       <main class="p-main">
+        <div class="p-install-toolbar" id="pInstallToolbar">
+          <button class="p-install-shortcut" id="pQuickInstall" type="button">
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
+            </svg>
+            Install planner
+          </button>
+        </div>
         <section id="pHome" class="p-page" aria-label="Home">
           <div class="p-hero">
             <div class="p-hero-art" aria-hidden="true">
