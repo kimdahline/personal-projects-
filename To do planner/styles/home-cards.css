@@ -1,0 +1,210 @@
+/* Home cards */
+.p-body .p-home-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr) minmax(0, 1.05fr);
+  align-items: start;
+  gap: 18px;
+  margin-top: 18px;
+}
+.p-home-column {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 18px;
+  min-width: 0;
+}
+.p-body .p-home-grid .p-card {
+  box-sizing: border-box;
+  height: auto;
+  min-height: 0;
+  padding: 18px;
+  border-radius: 20px;
+  animation: none;
+  overflow: visible;
+}
+.p-home-grid .p-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 14px;
+}
+.p-home-grid .p-card-head h2 {
+  margin: 0;
+  line-height: 1.25;
+}
+.p-step-buttons,
+.p-step-form,
+.p-goal-form .p-inline {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.p-step-buttons {
+  justify-content: center;
+  margin: 12px 0;
+}
+.p-steps-card .p-step-buttons .p-button {
+  padding: 7px 11px;
+  background: #ffffff20;
+  color: #fff;
+  border-color: #ffffff40;
+}
+.p-step-form .p-metric-field {
+  flex: 1;
+  min-width: 90px;
+  margin: 0;
+}
+.p-step-form {
+  margin: 12px 0;
+}
+.p-step-form button {
+  min-height: 40px;
+}
+.p-steps-card .p-ring {
+  width: min(100%, 175px);
+}
+.p-steps-card .p-ring small {
+  line-height: 1.5;
+}
+.p-steps-card .p-record-summary {
+  margin: 14px 0;
+  padding: 12px;
+}
+.p-steps-card .p-record-heading {
+  align-items: start;
+}
+.p-weekly-steps {
+  padding: 14px 0;
+  border-top: 1px solid #ffffff35;
+  border-bottom: 1px solid #ffffff35;
+  margin: 14px 0;
+}
+.p-weekly-steps h3 {
+  margin: 0 0 4px;
+  font-size: 1.05rem;
+}
+.p-chart-goal-label {
+  font-size: 0.75rem;
+  opacity: 0.85;
+  margin: 0 0 12px;
+}
+.p-step-plot {
+  height: 110px;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+  border-bottom: 1px solid #ffffff60;
+}
+.p-step-column {
+  height: 100%;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+}
+.p-step-bar {
+  width: 72%;
+  border-radius: 5px 5px 0 0;
+  background: #ffffff65;
+}
+.p-step-bar[data-today="true"] {
+  background: var(--p-gold);
+}
+.p-step-goal-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px dashed #fff9;
+  z-index: 1;
+  pointer-events: none;
+}
+.p-step-chart-labels,
+.p-step-stats {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+  text-align: center;
+  font-size: 0.7rem;
+}
+.p-step-chart-labels {
+  margin-top: 5px;
+}
+.p-step-chart-labels .is-today {
+  color: var(--p-gold);
+  font-weight: 800;
+}
+.p-step-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 13px;
+  text-align: left;
+}
+.p-step-stats div {
+  display: grid;
+  align-content: start;
+  gap: 3px;
+}
+.p-step-stats span {
+  opacity: 0.85;
+}
+.p-step-stats strong {
+  font-size: 0.9rem;
+}
+.p-schedule-empty {
+  text-align: center;
+  padding: 12px 0 4px;
+}
+.p-empty-icon {
+  font-size: 1.8rem;
+  color: var(--p-accent);
+}
+.p-schedule-empty p {
+  margin: 5px 0 12px;
+}
+.p-tomorrow-preview {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--p-line);
+}
+.p-tomorrow-preview p {
+  margin: 6px 0 0;
+  font-size: 0.85rem;
+}
+.p-goal-form {
+  margin: 16px 0;
+}
+.p-goal-form label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+.p-fireworks[data-small="true"] .p-fireworks-label {
+  display: none;
+}
+@media (max-width: 1100px) {
+  .p-body .p-home-grid {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+  .p-home-column:last-child {
+    grid-column: 2;
+  }
+  .p-home-column:first-child {
+    grid-row: span 2;
+  }
+}
+@media (max-width: 720px) {
+  .p-body .p-home-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .p-home-column:first-child,
+  .p-home-column:last-child {
+    grid-row: auto;
+    grid-column: auto;
+  }
+}
+
+.p-body .p-steps-card .p-weekly-steps h3 {
+  color: var(--p-gold);
+}

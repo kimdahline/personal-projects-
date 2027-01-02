@@ -1,0 +1,32 @@
+.p-install-panel {
+  display: grid;
+  gap: 0.8rem;
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  border: 1px solid var(--p-line);
+  border-radius: 1rem;
+  background: var(--p-glass);
+  color: var(--p-ink);
+}
+.p-install-panel p {
+  margin: 0;
+  line-height: 1.55;
+}
+.p-install-panel details {
+  border-top: 1px solid var(--p-line);
+  padding-top: 0.8rem;
+}
+.p-install-panel summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.p-install-panel ul {
+  margin: 0.7rem 0 0;
+  padding-left: 1.3rem;
+  line-height: 1.6;
+}
+.p-install-panel li + li {
+  margin-top: 0.4rem;
+}
+.p-install-panel [hidden] {
+  display: none !important;
+}

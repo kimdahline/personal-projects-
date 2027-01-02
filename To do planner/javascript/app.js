@@ -24,7 +24,7 @@ const TIME_SLOTS = {
     "6:00 PM",
     "7:00 PM",
     "8:00 PM",
-    "9:00 PM"
+    "9:00 PM",
   ],
 
   weekly: [
@@ -34,16 +34,10 @@ const TIME_SLOTS = {
     "Thursday",
     "Friday",
     "Saturday",
-    "Sunday"
+    "Sunday",
   ],
 
-  monthly: [
-    "Week 1",
-    "Week 2",
-    "Week 3",
-    "Week 4",
-    "End-of-Month Review"
-  ],
+  monthly: ["Week 1", "Week 2", "Week 3", "Week 4", "End-of-Month Review"],
 
   yearly: [
     "January",
@@ -57,8 +51,8 @@ const TIME_SLOTS = {
     "September",
     "October",
     "November",
-    "December"
-  ]
+    "December",
+  ],
 };
 
 /* ========================================
@@ -70,14 +64,14 @@ const VIEW_TITLES = {
   weekly: "Weekly Planner",
   monthly: "Monthly Planner",
   yearly: "Yearly Goals",
-  notes: "Notes & Vault"
+  notes: "Notes & Vault",
 };
 
 const HEADINGS = {
   daily: "Schedule",
   weekly: "Weekly Days",
   monthly: "Monthly Breakdown",
-  yearly: "Yearly Months"
+  yearly: "Yearly Months",
 };
 
 /* ========================================
@@ -99,8 +93,7 @@ const selectedTasks = new Set();
 ======================================== */
 
 function newId() {
-  return Date.now() + "-" +
-    Math.random().toString(36).slice(2);
+  return Date.now() + "-" + Math.random().toString(36).slice(2);
 }
 
 /* ========================================
@@ -114,14 +107,10 @@ function createPlanner() {
 
     priorities: ["", "", ""],
 
-    priorityDone: [
-      false,
-      false,
-      false
-    ],
+    priorityDone: [false, false, false],
 
     todos: [],
-    quickNotes: []
+    quickNotes: [],
   };
 }
 
@@ -135,7 +124,7 @@ function createDefaultState() {
     vaultNotes: [],
     todoPlanning: null,
 
-    planHistory: []
+    planHistory: [],
   };
 }
 
@@ -174,13 +163,10 @@ function loadState() {
       /* Load schedules */
 
       base.schedule =
-        old.schedule && typeof old.schedule === "object"
-          ? old.schedule
-          : {};
+        old.schedule && typeof old.schedule === "object" ? old.schedule : {};
 
       base.scheduleDone =
-        old.scheduleDone &&
-        typeof old.scheduleDone === "object"
+        old.scheduleDone && typeof old.scheduleDone === "object"
           ? old.scheduleDone
           : {};
 
@@ -189,14 +175,14 @@ function loadState() {
       base.priorities = [0, 1, 2].map((index) => {
         const value = old.priorities?.[index];
 
-        return typeof value === "string"
-          ? value
-          : "";
+        return typeof value === "string" ? value : "";
       });
 
       base.priorityDone = [0, 1, 2].map((index) => {
-        return Boolean(old.priorityDone?.[index]) &&
-          Boolean(base.priorities[index].trim());
+        return (
+          Boolean(old.priorityDone?.[index]) &&
+          Boolean(base.priorities[index].trim())
+        );
       });
 
       /* Load tasks */
@@ -213,7 +199,7 @@ function loadState() {
 
               completed: Boolean(task.completed),
 
-              completedAt: task.completedAt || null
+              completedAt: task.completedAt || null,
             }))
         : [];
 
@@ -223,7 +209,6 @@ function loadState() {
         ? old.quickNotes
             .filter((note) => note !== null)
             .map((note) => {
-
               /* Convert older text-only notes */
 
               if (typeof note === "string") {
@@ -234,7 +219,7 @@ function loadState() {
 
                   completed: false,
 
-                  completedAt: null
+                  completedAt: null,
                 };
               }
 
@@ -245,9 +230,8 @@ function loadState() {
 
                 text: String(note.text || ""),
 
-                completed: Boolean(note.completed)
+                completed: Boolean(note.completed),
               };
-
             })
         : [];
     }
@@ -266,7 +250,7 @@ function loadState() {
 
             content: String(note.content || ""),
 
-            completed: Boolean(note.completed)
+            completed: Boolean(note.completed),
           }))
       : [];
 
@@ -276,11 +260,12 @@ function loadState() {
       ? saved.planHistory
       : [];
 
-    defaults.todoPlanning = saved.todoPlanning && typeof saved.todoPlanning === "object"
-      ? saved.todoPlanning : null;
+    defaults.todoPlanning =
+      saved.todoPlanning && typeof saved.todoPlanning === "object"
+        ? saved.todoPlanning
+        : null;
 
     return defaults;
-
   } catch {
     return defaults;
   }
@@ -294,20 +279,15 @@ const state = loadState();
 
 function saveState() {
   try {
-    localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify(state)
-    );
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
 
     const time = new Date().toLocaleTimeString([], {
       hour: "2-digit",
-      minute: "2-digit"
+      minute: "2-digit",
     });
 
-    byId("storageStatus").textContent =
-      "Saved locally • " + time;
-    document.dispatchEvent(new Event('planner:saved'));
-
+    byId("storageStatus").textContent = "Saved locally • " + time;
+    document.dispatchEvent(new Event("planner:saved"));
   } catch {
     byId("storageStatus").textContent =
       "Unable to save. Check browser storage settings.";
@@ -319,19 +299,13 @@ function saveState() {
 ======================================== */
 
 function getWeekOfMonth(date) {
-  const firstDay = new Date(
-    date.getFullYear(),
-    date.getMonth(),
-    1
-  );
+  const firstDay = new Date(date.getFullYear(), date.getMonth(), 1);
 
   /* Monday is the first day of the week */
 
   const offset = (firstDay.getDay() + 6) % 7;
 
-  return Math.floor(
-    (date.getDate() - 1 + offset) / 7
-  ) + 1;
+  return Math.floor((date.getDate() - 1 + offset) / 7) + 1;
 }
 
 function updateDateLabel() {
@@ -341,20 +315,18 @@ function updateDateLabel() {
     weekday: "long",
     month: "long",
     day: "numeric",
-    year: "numeric"
+    year: "numeric",
   });
 
   const month = now.toLocaleDateString("en-US", {
-    month: "long"
+    month: "long",
   });
 
   let label = fullDate;
 
   if (currentView === "weekly") {
     label =
-      "Week " + getWeekOfMonth(now) +
-      " of " + month +
-      " " + now.getFullYear();
+      "Week " + getWeekOfMonth(now) + " of " + month + " " + now.getFullYear();
   }
 
   if (currentView === "monthly") {
@@ -367,7 +339,7 @@ function updateDateLabel() {
 function completionTime() {
   return new Date().toLocaleTimeString([], {
     hour: "2-digit",
-    minute: "2-digit"
+    minute: "2-digit",
   });
 }
 
@@ -375,7 +347,7 @@ function noteDate() {
   return new Date().toLocaleDateString("en-US", {
     month: "short",
     day: "numeric",
-    year: "numeric"
+    year: "numeric",
   });
 }
 
@@ -412,13 +384,9 @@ function initializeLiveClock() {
   ====================================== */
 
   function updateFormatters() {
-    const detectedZone =
-      Intl.DateTimeFormat().resolvedOptions().timeZone;
+    const detectedZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
 
-    if (
-      detectedZone === currentZone &&
-      timeFormatter
-    ) {
+    if (detectedZone === currentZone && timeFormatter) {
       return;
     }
 
@@ -429,18 +397,18 @@ function initializeLiveClock() {
     timeFormatter = new Intl.DateTimeFormat(locale, {
       hour: "2-digit",
       minute: "2-digit",
-      second: "2-digit"
+      second: "2-digit",
     });
 
     dateFormatter = new Intl.DateTimeFormat(locale, {
       weekday: "long",
       month: "long",
       day: "numeric",
-      year: "numeric"
+      year: "numeric",
     });
 
     zoneFormatter = new Intl.DateTimeFormat("en-US", {
-      timeZoneName: "short"
+      timeZoneName: "short",
     });
   }
 
@@ -455,16 +423,13 @@ function initializeLiveClock() {
 
     /* Display local time */
 
-    timeElement.textContent =
-      timeFormatter.format(now);
+    timeElement.textContent = timeFormatter.format(now);
 
-    timeElement.dateTime =
-      now.toISOString();
+    timeElement.dateTime = now.toISOString();
 
     /* Display local date */
 
-    dateElement.textContent =
-      dateFormatter.format(now);
+    dateElement.textContent = dateFormatter.format(now);
 
     /* Get current time zone abbreviation */
 
@@ -478,12 +443,9 @@ function initializeLiveClock() {
       .replace(/_/g, " ")
       .replace(/\//g, " / ");
 
-    const zoneSuffix = zonePart
-      ? " • " + zonePart.value
-      : "";
+    const zoneSuffix = zonePart ? " • " + zonePart.value : "";
 
-    zoneElement.textContent =
-      "🌍 " + readableZone + zoneSuffix;
+    zoneElement.textContent = "🌍 " + readableZone + zoneSuffix;
   }
 
   /* Show clock immediately */
@@ -496,17 +458,12 @@ function initializeLiveClock() {
 
   /* Refresh when user returns to tab */
 
-  document.addEventListener(
-    "visibilitychange",
-    () => {
-
-      if (!document.hidden) {
-        updateLiveClock();
-        updateDateLabel();
-      }
-
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) {
+      updateLiveClock();
+      updateDateLabel();
     }
-  );
+  });
 }
 
 /* ========================================
@@ -558,17 +515,13 @@ function emptyMessage(text) {
 function updatePriorityCounter() {
   const data = state[currentView];
 
-  const total = data.priorities.filter(
-    (text) => text.trim()
-  ).length;
+  const total = data.priorities.filter((text) => text.trim()).length;
 
   const completed = data.priorities.filter(
-    (text, index) =>
-      text.trim() && data.priorityDone[index]
+    (text, index) => text.trim() && data.priorityDone[index],
   ).length;
 
-  byId("priorityCounter").textContent =
-    completed + "/" + total + " done";
+  byId("priorityCounter").textContent = completed + "/" + total + " done";
 }
 
 /* ========================================
@@ -577,12 +530,7 @@ function updatePriorityCounter() {
    Used for priorities and notes.
 ======================================== */
 
-function openEditor(
-  container,
-  fields,
-  onSave,
-  onCancel
-) {
+function openEditor(container, fields, onSave, onCancel) {
   container.replaceChildren();
 
   const form = document.createElement("form");
@@ -593,7 +541,7 @@ function openEditor(
 
   for (const field of fields) {
     const input = document.createElement(
-      field.multiline ? "textarea" : "input"
+      field.multiline ? "textarea" : "input",
     );
 
     if (field.multiline) {
@@ -608,10 +556,7 @@ function openEditor(
 
     input.placeholder = field.label;
 
-    input.setAttribute(
-      "aria-label",
-      field.label
-    );
+    input.setAttribute("aria-label", field.label);
 
     inputs.push(input);
 
@@ -630,11 +575,7 @@ function openEditor(
 
   save.textContent = "Save Changes";
 
-  const cancel = makeButton(
-    "Cancel",
-    "btn-small",
-    onCancel
-  );
+  const cancel = makeButton("Cancel", "btn-small", onCancel);
 
   actions.append(save, cancel);
 
@@ -643,9 +584,7 @@ function openEditor(
   form.addEventListener("submit", (event) => {
     event.preventDefault();
 
-    const values = inputs.map(
-      (input) => input.value.trim()
-    );
+    const values = inputs.map((input) => input.value.trim());
 
     if (values.some((value) => !value)) {
       return;
@@ -668,11 +607,9 @@ function renderSchedule(data) {
 
   list.replaceChildren();
 
-  byId("scheduleHeading").textContent =
-    HEADINGS[currentView];
+  byId("scheduleHeading").textContent = HEADINGS[currentView];
 
   for (const slot of TIME_SLOTS[currentView]) {
-
     const row = document.createElement("div");
 
     row.className = "schedule-row";
@@ -697,31 +634,23 @@ function renderSchedule(data) {
 
     input.value = data.schedule[slot] || "";
 
-    input.setAttribute(
-      "aria-label",
-      "Plan for " + slot
-    );
+    input.setAttribute("aria-label", "Plan for " + slot);
 
     /* Completion checkbox */
 
     const check = makeCheck(
       "Complete plan for " + slot,
 
-      data.scheduleDone[slot] &&
-      input.value.trim()
+      data.scheduleDone[slot] && input.value.trim(),
     );
 
     check.disabled = !input.value.trim();
 
-    row.classList.toggle(
-      "is-done",
-      check.checked
-    );
+    row.classList.toggle("is-done", check.checked);
 
     /* Save schedule text */
 
     input.addEventListener("input", () => {
-
       data.schedule[slot] = input.value;
 
       check.disabled = !input.value.trim();
@@ -740,13 +669,9 @@ function renderSchedule(data) {
     /* Complete schedule task */
 
     check.addEventListener("change", () => {
-
       data.scheduleDone[slot] = check.checked;
 
-      row.classList.toggle(
-        "is-done",
-        check.checked
-      );
+      row.classList.toggle("is-done", check.checked);
 
       saveState();
     });
@@ -773,7 +698,6 @@ function renderPriorities() {
   updatePriorityCounter();
 
   for (let index = 0; index < 3; index++) {
-
     const row = document.createElement("div");
 
     row.className = "priority-item";
@@ -793,32 +717,23 @@ function renderPriorities() {
     ==================================== */
 
     if (!value.trim()) {
-
       const input = document.createElement("input");
 
       input.type = "text";
 
       input.className = "priority-input";
 
-      input.placeholder =
-        "Enter your #" + (index + 1) + " priority...";
+      input.placeholder = "Enter your #" + (index + 1) + " priority...";
 
-      input.setAttribute(
-        "aria-label",
-        "Priority " + (index + 1)
-      );
+      input.setAttribute("aria-label", "Priority " + (index + 1));
 
-      const check = makeCheck(
-        "Complete priority " + (index + 1),
-        false
-      );
+      const check = makeCheck("Complete priority " + (index + 1), false);
 
       check.disabled = true;
 
       /* Save text while typing */
 
       input.addEventListener("input", () => {
-
         data.priorities[index] = input.value;
 
         check.disabled = !input.value.trim();
@@ -831,7 +746,6 @@ function renderPriorities() {
       /* Show edit and delete controls */
 
       input.addEventListener("change", () => {
-
         data.priorities[index] = input.value.trim();
 
         saveState();
@@ -842,7 +756,6 @@ function renderPriorities() {
       /* Complete newly added priority */
 
       check.addEventListener("change", () => {
-
         data.priorityDone[index] = check.checked;
 
         saveState();
@@ -861,10 +774,7 @@ function renderPriorities() {
        EXISTING PRIORITY
     ==================================== */
 
-    row.classList.toggle(
-      "is-done",
-      Boolean(data.priorityDone[index])
-    );
+    row.classList.toggle("is-done", Boolean(data.priorityDone[index]));
 
     const text = document.createElement("span");
 
@@ -874,19 +784,15 @@ function renderPriorities() {
 
     const check = makeCheck(
       "Complete priority " + (index + 1),
-      data.priorityDone[index]
+      data.priorityDone[index],
     );
 
     /* Complete priority */
 
     check.addEventListener("change", () => {
-
       data.priorityDone[index] = check.checked;
 
-      row.classList.toggle(
-        "is-done",
-        check.checked
-      );
+      row.classList.toggle("is-done", check.checked);
 
       saveState();
 
@@ -906,7 +812,6 @@ function renderPriorities() {
       "btn-small",
 
       () => {
-
         row.classList.remove("is-done");
 
         openEditor(
@@ -916,12 +821,11 @@ function renderPriorities() {
             {
               label: "Edit priority",
 
-              value: data.priorities[index]
-            }
+              value: data.priorities[index],
+            },
           ],
 
           ([newText]) => {
-
             data.priorities[index] = newText;
 
             /* Keep completion status */
@@ -931,10 +835,9 @@ function renderPriorities() {
             renderPriorities();
           },
 
-          renderPriorities
+          renderPriorities,
         );
-
-      }
+      },
     );
 
     /* ====================================
@@ -946,10 +849,8 @@ function renderPriorities() {
       "btn-small btn-delete",
 
       () => {
-
         const confirmed = confirm(
-          "Delete this priority?\n\n" +
-          data.priorities[index]
+          "Delete this priority?\n\n" + data.priorities[index],
         );
 
         if (!confirmed) {
@@ -963,17 +864,12 @@ function renderPriorities() {
         saveState();
 
         renderPriorities();
-      }
+      },
     );
 
     actions.append(edit, remove);
 
-    row.append(
-      number,
-      check,
-      text,
-      actions
-    );
+    row.append(number, check, text, actions);
 
     list.append(row);
   }
@@ -984,12 +880,9 @@ function renderPriorities() {
 ======================================== */
 
 function updateHistory(task) {
-  const history = state.planHistory.find(
-    (item) => item.id === task.id
-  );
+  const history = state.planHistory.find((item) => item.id === task.id);
 
   if (history) {
-
     history.completed = task.completed;
 
     history.completedAt = task.completedAt;
@@ -1031,44 +924,33 @@ function renderTodos() {
 
   /* Task counter */
 
-  const completedCount = tasks.filter(
-    (task) => task.completed
-  ).length;
+  const completedCount = tasks.filter((task) => task.completed).length;
 
   byId("taskCounter").textContent =
     completedCount + "/" + tasks.length + " done";
 
   /* Hide or show button */
 
-  byId("toggleCompletedBtn").textContent =
-    hideCompleted
-      ? "Show completed"
-      : "Hide completed";
+  byId("toggleCompletedBtn").textContent = hideCompleted
+    ? "Show completed"
+    : "Hide completed";
 
   updateClearButton();
 
   /* Empty task list */
 
   if (!tasks.length) {
-
-    list.append(
-      emptyMessage("No tasks yet.")
-    );
+    list.append(emptyMessage("No tasks yet."));
 
     return;
   }
 
   /* Filter completed tasks */
 
-  const visible = tasks.filter(
-    (task) => !hideCompleted || !task.completed
-  );
+  const visible = tasks.filter((task) => !hideCompleted || !task.completed);
 
   if (!visible.length) {
-
-    list.append(
-      emptyMessage("Completed tasks are hidden.")
-    );
+    list.append(emptyMessage("Completed tasks are hidden."));
 
     return;
   }
@@ -1076,30 +958,20 @@ function renderTodos() {
   /* Display tasks */
 
   for (const task of visible) {
-
     const row = document.createElement("li");
 
     row.className = "list-item";
 
-    row.classList.toggle(
-      "is-done",
-      Boolean(task.completed)
-    );
+    row.classList.toggle("is-done", Boolean(task.completed));
 
-    const check = makeCheck(
-      "Complete " + task.text,
-      task.completed
-    );
+    const check = makeCheck("Complete " + task.text, task.completed);
 
     /* Complete task */
 
     check.addEventListener("change", () => {
-
       task.completed = check.checked;
 
-      task.completedAt = check.checked
-        ? completionTime()
-        : null;
+      task.completedAt = check.checked ? completionTime() : null;
 
       if (!task.completed) {
         selectedTasks.delete(task.id);
@@ -1123,22 +995,19 @@ function renderTodos() {
     const dueButton = makeButton(
       task.dueDate ? "Due " + task.dueDate : "Due date",
       "btn-small",
-      () => openTaskDueDate(task)
+      () => openTaskDueDate(task),
     );
     row.append(dueButton);
 
     /* Completion time */
 
     if (task.completed) {
-
       if (task.completedAt) {
-
         const badge = document.createElement("span");
 
         badge.className = "todo-time-badge";
 
-        badge.textContent =
-          "Done " + task.completedAt;
+        badge.textContent = "Done " + task.completedAt;
 
         row.append(badge);
       }
@@ -1157,21 +1026,13 @@ function renderTodos() {
 
       select.checked = selectedTasks.has(task.id);
 
-      select.setAttribute(
-        "aria-label",
-        "Select for clearing: " + task.text
-      );
+      select.setAttribute("aria-label", "Select for clearing: " + task.text);
 
       select.addEventListener("change", () => {
-
         if (select.checked) {
-
           selectedTasks.add(task.id);
-
         } else {
-
           selectedTasks.delete(task.id);
-
         }
 
         updateClearButton();
@@ -1180,7 +1041,7 @@ function renderTodos() {
       label.append(
         select,
 
-        document.createTextNode("Select")
+        document.createTextNode("Select"),
       );
 
       row.append(label);
@@ -1198,7 +1059,6 @@ byId("todoForm").addEventListener(
   "submit",
 
   (event) => {
-
     event.preventDefault();
 
     const text = byId("todoInput").value.trim();
@@ -1216,7 +1076,7 @@ byId("todoForm").addEventListener(
 
       completed: false,
 
-      completedAt: null
+      completedAt: null,
     };
 
     state[currentView].todos.push(task);
@@ -1228,7 +1088,7 @@ byId("todoForm").addEventListener(
 
       timeframe: currentView,
 
-      createdAt: new Date().toLocaleString()
+      createdAt: new Date().toLocaleString(),
     });
 
     byId("todoInput").value = "";
@@ -1237,7 +1097,7 @@ byId("todoForm").addEventListener(
     saveState();
 
     renderTodos();
-  }
+  },
 );
 
 /* ========================================
@@ -1248,13 +1108,12 @@ byId("toggleCompletedBtn").addEventListener(
   "click",
 
   () => {
-
     hideCompleted = !hideCompleted;
 
     selectedTasks.clear();
 
     renderTodos();
-  }
+  },
 );
 
 /* ========================================
@@ -1265,7 +1124,6 @@ byId("clearSelectedBtn").addEventListener(
   "click",
 
   () => {
-
     if (currentView === "notes") {
       return;
     }
@@ -1273,9 +1131,7 @@ byId("clearSelectedBtn").addEventListener(
     const data = state[currentView];
 
     const selected = data.todos.filter(
-      (task) =>
-        task.completed &&
-        selectedTasks.has(task.id)
+      (task) => task.completed && selectedTasks.has(task.id),
     );
 
     if (!selected.length) {
@@ -1283,33 +1139,25 @@ byId("clearSelectedBtn").addEventListener(
     }
 
     const confirmed = confirm(
-      "Permanently clear " +
-      selected.length +
-      " selected completed task(s)?"
+      "Permanently clear " + selected.length + " selected completed task(s)?",
     );
 
     if (!confirmed) {
       return;
     }
 
-    const idsToRemove = new Set(
-      selected.map((task) => task.id)
-    );
+    const idsToRemove = new Set(selected.map((task) => task.id));
 
     /* Remove selected completed tasks */
 
     data.todos = data.todos.filter(
-      (task) =>
-        !(
-          task.completed &&
-          idsToRemove.has(task.id)
-        )
+      (task) => !(task.completed && idsToRemove.has(task.id)),
     );
 
     /* Remove matching history records */
 
     state.planHistory = state.planHistory.filter(
-      (item) => !idsToRemove.has(item.id)
+      (item) => !idsToRemove.has(item.id),
     );
 
     selectedTasks.clear();
@@ -1317,7 +1165,7 @@ byId("clearSelectedBtn").addEventListener(
     saveState();
 
     renderTodos();
-  }
+  },
 );
 
 /* ========================================
@@ -1333,40 +1181,28 @@ function renderQuickNotes() {
 
   list.replaceChildren();
 
-  const completedCount = notes.filter(
-    (note) => note.completed
-  ).length;
+  const completedCount = notes.filter((note) => note.completed).length;
 
-  byId("toggleNotesBtn").textContent =
-    hideNotes
-      ? "Show completed"
-      : "Hide completed";
+  byId("toggleNotesBtn").textContent = hideNotes
+    ? "Show completed"
+    : "Hide completed";
 
-  byId("restartNotesBtn").disabled =
-    completedCount === 0;
+  byId("restartNotesBtn").disabled = completedCount === 0;
 
   /* Empty notes */
 
   if (!notes.length) {
-
-    list.append(
-      emptyMessage("No notes yet.")
-    );
+    list.append(emptyMessage("No notes yet."));
 
     return;
   }
 
   /* Filter notes */
 
-  const visible = notes.filter(
-    (note) => !hideNotes || !note.completed
-  );
+  const visible = notes.filter((note) => !hideNotes || !note.completed);
 
   if (!visible.length) {
-
-    list.append(
-      emptyMessage("Completed notes are hidden.")
-    );
+    list.append(emptyMessage("Completed notes are hidden."));
 
     return;
   }
@@ -1374,30 +1210,20 @@ function renderQuickNotes() {
   /* Display notes */
 
   for (const note of visible) {
-
     const row = document.createElement("li");
 
     row.className = "list-item";
 
-    row.classList.toggle(
-      "is-done",
-      Boolean(note.completed)
-    );
+    row.classList.toggle("is-done", Boolean(note.completed));
 
-    const check = makeCheck(
-      "Complete note: " + note.text,
-      note.completed
-    );
+    const check = makeCheck("Complete note: " + note.text, note.completed);
 
     /* Complete note */
 
     check.addEventListener("change", () => {
-
       note.completed = check.checked;
 
-      note.completedAt = check.checked
-        ? completionTime()
-        : null;
+      note.completedAt = check.checked ? completionTime() : null;
 
       saveState();
 
@@ -1423,7 +1249,6 @@ function renderQuickNotes() {
       "btn-small",
 
       () => {
-
         row.classList.remove("is-done");
 
         openEditor(
@@ -1433,12 +1258,11 @@ function renderQuickNotes() {
             {
               label: "Edit quick note",
 
-              value: note.text
-            }
+              value: note.text,
+            },
           ],
 
           ([value]) => {
-
             note.text = value;
 
             saveState();
@@ -1446,10 +1270,9 @@ function renderQuickNotes() {
             renderQuickNotes();
           },
 
-          renderQuickNotes
+          renderQuickNotes,
         );
-
-      }
+      },
     );
 
     /* ====================================
@@ -1461,30 +1284,23 @@ function renderQuickNotes() {
       "btn-small btn-delete",
 
       () => {
-
         if (!confirm("Delete this quick note?")) {
           return;
         }
 
         const data = state[currentView];
 
-        data.quickNotes = data.quickNotes.filter(
-          (item) => item.id !== note.id
-        );
+        data.quickNotes = data.quickNotes.filter((item) => item.id !== note.id);
 
         saveState();
 
         renderQuickNotes();
-      }
+      },
     );
 
     actions.append(edit, remove);
 
-    row.append(
-      check,
-      text,
-      actions
-    );
+    row.append(check, text, actions);
 
     list.append(row);
   }
@@ -1498,11 +1314,9 @@ byId("quickNoteForm").addEventListener(
   "submit",
 
   (event) => {
-
     event.preventDefault();
 
-    const text =
-      byId("quickNoteInput").value.trim();
+    const text = byId("quickNoteInput").value.trim();
 
     if (!text || currentView === "notes") {
       return;
@@ -1515,7 +1329,7 @@ byId("quickNoteForm").addEventListener(
 
       completed: false,
 
-      completedAt: null
+      completedAt: null,
     };
 
     state[currentView].quickNotes.push(note);
@@ -1525,8 +1339,7 @@ byId("quickNoteForm").addEventListener(
     state.vaultNotes.unshift({
       id: newId(),
 
-      title:
-        VIEW_TITLES[currentView] + " Note",
+      title: VIEW_TITLES[currentView] + " Note",
 
       content: text,
 
@@ -1534,7 +1347,7 @@ byId("quickNoteForm").addEventListener(
 
       date: noteDate(),
 
-      completed: false
+      completed: false,
     });
 
     byId("quickNoteInput").value = "";
@@ -1542,7 +1355,7 @@ byId("quickNoteForm").addEventListener(
     saveState();
 
     renderQuickNotes();
-  }
+  },
 );
 
 /* ========================================
@@ -1553,11 +1366,10 @@ byId("toggleNotesBtn").addEventListener(
   "click",
 
   () => {
-
     hideNotes = !hideNotes;
 
     renderQuickNotes();
-  }
+  },
 );
 
 /* ========================================
@@ -1568,9 +1380,7 @@ byId("restartNotesBtn").addEventListener(
   "click",
 
   () => {
-
     for (const note of state[currentView].quickNotes) {
-
       note.completed = false;
 
       note.completedAt = null;
@@ -1579,7 +1389,7 @@ byId("restartNotesBtn").addEventListener(
     saveState();
 
     renderQuickNotes();
-  }
+  },
 );
 
 /* ========================================
@@ -1593,22 +1403,17 @@ function renderVault() {
 
   const notes = state.vaultNotes;
 
-  const completedCount = notes.filter(
-    (note) => note.completed
-  ).length;
+  const completedCount = notes.filter((note) => note.completed).length;
 
-  byId("toggleVaultBtn").textContent =
-    hideVault
-      ? "Show completed"
-      : "Hide completed";
+  byId("toggleVaultBtn").textContent = hideVault
+    ? "Show completed"
+    : "Hide completed";
 
-  byId("restartVaultBtn").disabled =
-    completedCount === 0;
+  byId("restartVaultBtn").disabled = completedCount === 0;
 
   /* Empty vault */
 
   if (!notes.length) {
-
     const hint = document.createElement("p");
 
     hint.className = "empty-hint";
@@ -1622,18 +1427,14 @@ function renderVault() {
 
   /* Filter completed notes */
 
-  const visible = notes.filter(
-    (note) => !hideVault || !note.completed
-  );
+  const visible = notes.filter((note) => !hideVault || !note.completed);
 
   if (!visible.length) {
-
     const hint = document.createElement("p");
 
     hint.className = "empty-hint";
 
-    hint.textContent =
-      "Completed notes are hidden.";
+    hint.textContent = "Completed notes are hidden.";
 
     grid.append(hint);
 
@@ -1643,15 +1444,11 @@ function renderVault() {
   /* Display saved notes */
 
   for (const note of visible) {
-
     const card = document.createElement("article");
 
     card.className = "vault-note-card";
 
-    card.classList.toggle(
-      "is-done",
-      Boolean(note.completed)
-    );
+    card.classList.toggle("is-done", Boolean(note.completed));
 
     /* Note title row */
 
@@ -1659,15 +1456,11 @@ function renderVault() {
 
     titleRow.className = "list-item";
 
-    const check = makeCheck(
-      "Complete " + note.title,
-      note.completed
-    );
+    const check = makeCheck("Complete " + note.title, note.completed);
 
     /* Complete vault note */
 
     check.addEventListener("change", () => {
-
       note.completed = check.checked;
 
       saveState();
@@ -1698,9 +1491,7 @@ function renderVault() {
     meta.className = "vault-note-meta";
 
     meta.textContent =
-      (note.source || "Notes Page") +
-      " • " +
-      (note.date || "");
+      (note.source || "Notes Page") + " • " + (note.date || "");
 
     const actions = document.createElement("div");
 
@@ -1715,7 +1506,6 @@ function renderVault() {
       "btn-small",
 
       () => {
-
         card.classList.remove("is-done");
 
         openEditor(
@@ -1725,7 +1515,7 @@ function renderVault() {
             {
               label: "Note title",
 
-              value: note.title
+              value: note.title,
             },
 
             {
@@ -1733,12 +1523,11 @@ function renderVault() {
 
               value: note.content,
 
-              multiline: true
-            }
+              multiline: true,
+            },
           ],
 
           ([newTitle, newContent]) => {
-
             note.title = newTitle;
 
             note.content = newContent;
@@ -1748,10 +1537,9 @@ function renderVault() {
             renderVault();
           },
 
-          renderVault
+          renderVault,
         );
-
-      }
+      },
     );
 
     /* ====================================
@@ -1763,29 +1551,23 @@ function renderVault() {
       "btn-small btn-delete",
 
       () => {
-
         if (!confirm("Delete this saved note?")) {
           return;
         }
 
         state.vaultNotes = state.vaultNotes.filter(
-          (item) => item.id !== note.id
+          (item) => item.id !== note.id,
         );
 
         saveState();
 
         renderVault();
-      }
+      },
     );
 
     actions.append(edit, remove);
 
-    card.append(
-      titleRow,
-      content,
-      meta,
-      actions
-    );
+    card.append(titleRow, content, meta, actions);
 
     grid.append(card);
   }
@@ -1799,14 +1581,11 @@ byId("vaultNoteForm").addEventListener(
   "submit",
 
   (event) => {
-
     event.preventDefault();
 
-    const title =
-      byId("vaultTitle").value.trim();
+    const title = byId("vaultTitle").value.trim();
 
-    const content =
-      byId("vaultContent").value.trim();
+    const content = byId("vaultContent").value.trim();
 
     if (!title || !content) {
       return;
@@ -1823,7 +1602,7 @@ byId("vaultNoteForm").addEventListener(
 
       date: noteDate(),
 
-      completed: false
+      completed: false,
     });
 
     byId("vaultNoteForm").reset();
@@ -1831,7 +1610,7 @@ byId("vaultNoteForm").addEventListener(
     saveState();
 
     renderVault();
-  }
+  },
 );
 
 /* ========================================
@@ -1842,27 +1621,24 @@ byId("toggleVaultBtn").addEventListener(
   "click",
 
   () => {
-
     hideVault = !hideVault;
 
     renderVault();
-  }
+  },
 );
 
 byId("restartVaultBtn").addEventListener(
   "click",
 
   () => {
-
     for (const note of state.vaultNotes) {
-
       note.completed = false;
     }
 
     saveState();
 
     renderVault();
-  }
+  },
 );
 
 /* ========================================
@@ -1870,11 +1646,9 @@ byId("restartVaultBtn").addEventListener(
 ======================================== */
 
 function render() {
-
   /* Update page title */
 
-  byId("viewTitle").textContent =
-    VIEW_TITLES[currentView];
+  byId("viewTitle").textContent = VIEW_TITLES[currentView];
 
   /* Update current date */
 
@@ -1884,40 +1658,23 @@ function render() {
 
   /* Show or hide planner */
 
-  byId("plannerView").classList.toggle(
-    "hidden",
-    isNotes
-  );
+  byId("plannerView").classList.toggle("hidden", isNotes);
 
-  byId("notesPageView").classList.toggle(
-    "hidden",
-    !isNotes
-  );
+  byId("notesPageView").classList.toggle("hidden", !isNotes);
 
   /* Update active navigation */
 
-  document.querySelectorAll(".nav-tab").forEach(
-    (tab) => {
+  document.querySelectorAll(".nav-tab").forEach((tab) => {
+    const active = tab.dataset.view === currentView;
 
-      const active =
-        tab.dataset.view === currentView;
+    tab.classList.toggle("active", active);
 
-      tab.classList.toggle(
-        "active",
-        active
-      );
-
-      tab.setAttribute(
-        "aria-pressed",
-        String(active)
-      );
-    }
-  );
+    tab.setAttribute("aria-pressed", String(active));
+  });
 
   /* Notes Page */
 
   if (isNotes) {
-
     renderVault();
 
     return;
@@ -1940,21 +1697,15 @@ function render() {
    NAVIGATION
 ======================================== */
 
-document.querySelectorAll(".nav-tab").forEach(
-  (tab) => {
+document.querySelectorAll(".nav-tab").forEach((tab) => {
+  tab.addEventListener("click", () => {
+    currentView = tab.dataset.view;
 
-    tab.addEventListener("click", () => {
+    selectedTasks.clear();
 
-      currentView = tab.dataset.view;
-
-      selectedTasks.clear();
-
-      render();
-
-    });
-
-  }
-);
+    render();
+  });
+});
 
 /* ========================================
    INITIALIZE PLANNER
@@ -1980,18 +1731,18 @@ setInterval(updateDateLabel, 60000);
 /* Due dates remain on the original to-do objects shared with Calendar. */
 let editingDueTask = null;
 function openTaskDueDate(task) {
-  editingDueTask=task;
-  byId("pDueInput").value=task.dueDate||"";
+  editingDueTask = task;
+  byId("pDueInput").value = task.dueDate || "";
   byId("pDueDialog").showModal();
 }
-byId("pDueCancel").addEventListener("click",()=>byId("pDueDialog").close());
-byId("pDueForm").addEventListener("submit",event=>{
+byId("pDueCancel").addEventListener("click", () => byId("pDueDialog").close());
+byId("pDueForm").addEventListener("submit", (event) => {
   event.preventDefault();
-  if(!editingDueTask)return;
-  editingDueTask.dueDate=byId("pDueInput").value;
+  if (!editingDueTask) return;
+  editingDueTask.dueDate = byId("pDueInput").value;
   updateHistory(editingDueTask);
   saveState();
   byId("pDueDialog").close();
-  editingDueTask=null;
+  editingDueTask = null;
   renderTodos();
 });
